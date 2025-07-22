@@ -7,25 +7,7 @@ This repository contains code and technical documentation for the paper
 _Uncovering Public Health Priorities at the World Health Organization_.
 Abstract:
 
-> Delegates from national governments around the globe come together each year
-> in the World Health Assembly (WHA), the decision-making body of the World
-> Health Organization. During meetings, the delegates deliberate public health
-> priorities, collaborate on crises, allocate scarce resources to health
-> interventions, and set a long-term international agenda toward global goals
-> (e.g. eradication of poliovirus). The decisions that emerge are highly
-> consequential for public health in industrialized and developing countries
-> alike. Yet with hundreds of country delegates making thousands of
-> statements on numerous topics, these meetings cannot be easily analyzed at
-> scale. We propose a language modeling approach to trace country priorities
-> over time by classifying their statements over a breadth of topics. We
-> demonstrate the superior performance of fine-tuned bidirectional encoder
-> representation transformer (BERT) models as compared to machine learning
-> models based on word frequency, and a chat-based large language model. With
-> classification performance in the 84 − 98% range for F1 scores, we then apply
-> our approach to classify thousands of WHA text passages across seven major
-> topics. We provide a rich description of countries’ health priorities at the
-> WHA over time and an analysis of the specific issues they highlight for
-> funding need and coordinated response.
+Delegates from national governments around the globe come together each year in the World Health Assembly (WHA), the decision-making body of the World Health Organization, to set a global agenda on public health priorities and coordinate responses to crises. Meeting outcomes shape health policy across both industrialized and developing countries. However, with thousands of statements made by hundreds of delegates across a wide range of topics, systematic collection and analysis of WHA deliberations has remained a challenge for researchers in social science and public health. We address this gap using a language modeling approach. We compile and classify delegate statements across seven major public health topics using fine-tuned Bidirectional Encoder Representations from Transformers (BERT) models, demonstrating superior results over traditional word frequency-based classifiers and a chat-based large language model. Our BERT classifiers achieve F1 scores ranging from 84\% to 98\%. We apply the best-performing models to thousands of WHA statements, producing a rich dataset that captures how countries articulate their public health priorities over time. By making these deliberations computationally accessible, our research opens new pathways for AI to support transparency in global health governance.
 
 
 <!-- TODO: Get Kadee's GitHub username. Add ORCID iDs? -->
