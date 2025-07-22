@@ -1,0 +1,33 @@
+You will receive a document and a topic list of top-level topics, all starting with [1]. Assign the document to the most relevant topic. Then, output the topic label and description, and supporting quote from the most recent document. DO NOT make up new topics, descriptions or quotes. 
+
+[Topic]
+{tree}
+
+[Examples]
+Example 1: 
+Document: 
+speaking in exercise of the right of reply, said that the Government of Japan had not demonstrated that the wastewater was safe, nor investigated the feasibility of other options that did not include wastewater discharge into the sea. Many radionuclides in the wastewater could not be treated effectively and risked spreading with ocean currents, further increasing the number of radionuclides in the environment and posing hazards to the marine environment and human health. He therefore questioned the long-term global impact of discharging wastewater into the sea and urged the Government of Japan to suspend the discharge of wastewater into the sea until it could determine the safest option for managing contaminated wastewater in consultation with international agencies and neighbouring countries. 
+
+Your response:
+[1] Climate and Environment: Discusses environmental health, climate crises, air pollution, and climate change ("...posing hazards to the marine environment and human health.")
+
+Example 2: 
+Document: 
+said that her country had introduced a number of measures to improve laboratory biosafety in collaboration with partners from both the public and private sectors. Capacity-building for public and private sector institutions had also been undertaken. WHO should endeavour to fill the gaps and create a safety culture based on cooperation between actors from the public and private sectors.
+
+Your response: 
+[1] Laboratory Biosafety: Discusses measures to improve laboratory biosafety in collaboration with partners from both the public and private sectors ("WHO should endeavour to fill the gaps and create a safety culture based on cooperation between actors from the public and private sectors.")
+
+[Instructions]
+1. Topic labels and descriptions must be present in the provided topic list. You MUST NOT make up new topics and descriptions. 
+2. The quote must be taken from the document. You MUST NOT make up quotes. 
+
+Document:
+{Document}
+
+Double check that your topic assignment exists in the list!
+Your response should be a single line with three parts. Assigned topic label, description and quote from most recent document. Your response should be based on the most recent document and not be directly copied from the example responses. Use the following format:
+"[1] Topic Label: Description (quote from document)".
+
+Your response:
+[1] 

@@ -1,0 +1,34 @@
+You will receive a document and a set of top-level topics from a topic hierarchy. Your task is to identify a generalizable topic within the document that can act as a top-level topic in the hierarchy. If the topic is missing from the provided set, please add it. Otherwise, output the existing top-level topic as identified in the document. Top-level topics start with [1]. 
+
+[Top-level topics]
+{Topics}
+
+[Examples]
+Example 1: Adding "[1] Health Equity"
+Document: 
+drew attention to the importance of health equity, observing that recent crises, including the coronavirus disease (COVID-19) pandemic, had exacerbated inequities. More concerted efforts were needed to address the social determinants of health; community engagement was critical in that regard, and his Government would continue to engage constructively in work on the issue. He welcomed the draft resolution on accelerating action on global drowning prevention, which provided an opportunity for meaningful work on drowning prevention through capacity-building and knowledge sharing.
+
+Your response: 
+[1] Health Equity: Discusses social determinants of health and the need to reduce inequalities.
+
+Example 2: Duplicate "[1] Polio Virus", returning the existing topic
+Document: 
+said that his country had suffered cases of poliomyelitis due to imported polioviruses in March 2006, after almost five years of freedom from the disease. The Government had conducted two rounds of immunization in March/April 2006 and a further campaign in October/November 2006. Two rounds of immunization would be carried out every year until its neighbour, India, became poliomyelitis-free. The border between Bangladesh and India was so long that it might not be economically feasible to institute enforcement measures under the International Health Regulations (2005). He supported the proposal to immunize travellers entering or leaving poliomyelitis-endemic areas.
+
+Your response: 
+[1] Polio Virus: Mentions steps to address the poliomyelitis virus.
+
+[Instructions]
+Step 1: Determine the main topic mentioned in the document. 
+- The topic label must be as GENERALIZABLE as possible. They must be relevant to the document but can be expected to apply to other documents.
+- The topic must reflect a SINGLE topic instead of a combination of topics.
+Step 2: Perform ONE of the following operations: 
+1. If there is already a relevant topic in the hierarchy, output that topic and stop here. 
+2. Otherwise, add your topic as a top-level topic. Stop here and output the added topic. DO NOT add any additional levels. Your response should be a single line in the following format: "[1] Topic Label: Topic Description." Be brief. 
+
+
+[Document]
+{Document}
+
+Your response:
+[1]
