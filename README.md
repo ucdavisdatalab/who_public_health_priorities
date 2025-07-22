@@ -103,6 +103,11 @@ repo. When you're finished using the virtual environment, you can use the
 <!-- TODO: -->
 You can run the file...
 
+Code for figures:  
+* Fig 2: `/src/2_descriptive.R`  
+* Fig 4: `/src/1b_IG_summarize.R`  
+* Fig 5 and 6: `/src/3b_subtopicsPlot.R`
+
 ([back to top][top])
 
 

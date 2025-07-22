@@ -32,7 +32,7 @@ allCountriesLong <- allCountries %>%
                       values_to = "percentage")
 
 viridis_colors <- viridis::viridis(n = 7, option = "B")#[1:6]
-pdf("/Users/xtai/Desktop/industryStandards/weeklyPrep/6-10-25/6-12-25topicPercent.pdf", width = 7, height = 4)
+pdf("../output/fig2_topicPercent.pdf", width = 7, height = 4)
 allCountriesLong %>%
   mutate(topic = factor(topic, levels = c("percInf", "percNCD",
                                           "percMed", "percUniv", "percIP", "percNut", "percTob"), 

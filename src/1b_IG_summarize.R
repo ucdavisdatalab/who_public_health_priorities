@@ -1,3 +1,8 @@
+### this script downloads interpretability results from google drive and prints lists for Fig 4
+# alternatively, intermediate data sets have been saved in ../data/processed/IG_summary_XXX.csv,
+# where XXX is the topic. skip to section "Fig 4 only" to produce figure 4 using these processed
+# data. 
+
 rm(list = ls()); gc()
 library(dplyr); library(ggplot2)
 
@@ -76,4 +81,39 @@ for (topic in topicList) {
     print(n = 22)
 }
 
+################################## Fig 4 only ##################################
+# only run this code to use intermediate data sets to produce fig 4 directly  
+rm(list = ls()); gc()
+library(dplyr)
 
+topicList <- c("infectious", "medaccess", "universal", "intellectual", "nutrition", "tobaccoalcohol", "noncommunicable")
+
+for (topic in topicList) {
+  tokenStats <- read.csv(paste0("../data/processed/IG_summary_", topic, ".csv"))
+
+  print(paste0("Top 20 tokens contributing to being classified as ", topic))
+  tmp <- tokenStats %>%
+    filter(count > 8) %>% # only consider top 20% of tokens that appeared the most (these appeared at least 9 times; ignore other rare tokens)
+    arrange(-meanScore)# %>%
+  tmp %>%
+    print(n = 20)
+  cat(tmp$tokens[tmp$tokens != ""][1:10], sep = "\\\\", "\n")
+  
+  print(paste0("Top 20 tokens contributing to being not classified as ", topic))
+  tmp <- tokenStats %>%
+    filter(count > 8) %>%
+    arrange(meanScore) #%>%
+  # print(n = 20)
+  tmp %>%
+    print(n = 20)
+  cat(tmp$tokens[tmp$tokens != ""][1:10], sep = "\\\\", "\n")
+  
+  tmp <- tokenStats %>%
+    filter(count > 8) #%>%
+  # arrange(meanScore)
+  
+  print(paste0("20 most uninformative tokens"))
+  tmp[(abs(tmp$meanScore) < .05), ] %>%
+    arrange(abs(meanScore)) %>%
+    print(n = 22)
+}

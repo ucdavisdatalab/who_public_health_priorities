@@ -1,13 +1,14 @@
+# this script has code for Fig 5 and 6
+
 # code for Figure 5
 rm(list = ls()); gc()
 library(dplyr); library(ggplot2)
-topicAssignments <- read.csv("/Users/xtai/Desktop/industryStandards/weeklyPrep/5-7-25/assignment_corrected.csv")
+topicAssignments <- read.csv("../data/processed/assignment_corrected.csv")
 
 whaTC <- read.csv("/Users/xtai/Library/CloudStorage/Box-Box/IndustryStandards/wha_topics_peritz/output/WHA69to76_topic_DONE3.csv") # row number should start from 10837
 whaTC$row_number <- 10837:(10837 + nrow(whaTC) - 1)
 
 topicAssignments <- topicAssignments %>%
-  bind_rows(topicAssignments2) %>%
   left_join(whaTC %>%
               select(year, row_number), by = c("id" = "row_number"))
 
@@ -30,7 +31,7 @@ topicYear <- topicAssignments %>%
   left_join(yearCounts) %>%
   mutate(prop = numStatements/numYear)
 
-pdf("/Users/xtai/Desktop/industryStandards/weeklyPrep/5-7-25/5-12-25topics.pdf", width = 8, height = 5)
+pdf("../output/fig5_topics.pdf", width = 8, height = 5)
 forPlot <- topicYear %>%
   ungroup() %>%
   tidyr::complete(year, output_topics, fill = list(prop = 0)) %>%
@@ -66,11 +67,14 @@ dev.off()
 ###############################################
 ## Fig 6
 # run this code after generating embeddings in 4_robertaEmbeddings.ipynb 
-embeddings <- read.csv("/Users/xtai/Library/CloudStorage/Box-Box/IndustryStandards/wha_topics_peritz/analysis/summaries/id_infectious_embeddings.csv")
-
-embeddings <- embeddings %>%
-  filter(row_number %in% topicAssignments$id) 
+# to get the subset of data needed for this figure, run the following. The data required for Fig 6 are saved in ___.
+# embeddings <- read.csv("/Users/xtai/Library/CloudStorage/Box-Box/IndustryStandards/wha_topics_peritz/analysis/summaries/id_infectious_embeddings.csv")
+# embeddings <- embeddings %>%
+#   filter(row_number %in% topicAssignments$id) 
 # 2874 rows 
+
+rm(list = ls()); gc()
+embeddings <- read.csv("/Users/xtai/Library/CloudStorage/Box-Box/IndustryStandards/wha_topics_peritz/analysis/summaries/id_infectious_embeddings_fig6.csv")
 
 library(uwot)
 set.seed(10)
@@ -87,7 +91,7 @@ viridis_colors <- viridis::viridis(n = 7, option = "B")[1:6]
 custom_colors <- c(viridis_colors, "gray60")  # or any other color for "Other"
 
 
-pdf("/Users/xtai/Desktop/industryStandards/weeklyPrep/5-7-25/5-12-25umap.pdf", width = 8, height = 5)
+pdf("../output/fig6_umap.pdf", width = 8, height = 5)
 topicAssignments %>%
   left_join(umap_data %>%
               select(row_number, starts_with("U")), by = c("id" = "row_number")) %>%
