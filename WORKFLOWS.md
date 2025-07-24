@@ -224,7 +224,7 @@ subgraph "Figure 5"
     infectious_csv@{shape: bow-rect, label: "data/interim/topicgpt/id_infectious_2016.csv"};
     infectious_jsonl@{shape: bow-rect, label: "data/interim/topicgpt/id_infectious_2016.jsonl"};
     infectious_sample_jsonl@{shape: bow-rect, label: "data/interim/topicgpt/id_infectious_sample_2016.jsonl"};
-    assignment_corrected_jsonl@{shape: bow-rect, label: "data/processed/topicgpt/assignment_corrected.jsonl"};
+    assignment_corrected_jsonl@{shape: bow-rect, label: "data/interim/topicgpt/assignment_corrected.jsonl"};
     assignment_corrected@{shape: bow-rect, label: "data/processed/topicgpt/assignment_corrected.csv"};
 
     3a_subtopics_generate@{shape: doc, label: "3a_subtopics_generate.ipynb"};
