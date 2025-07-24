@@ -154,14 +154,19 @@ classifier.
 <summary>Click to view diagram</summary>
 
 ```mermaid
-graph TD;
+graph LR;
 
-subgraph "Labelled Data"
-    WHA58to68@{shape: bow-rect, label: "WHA_minutes/classify_output/WHA58to68_topic_DONE3.csv"};
+subgraph "Inputs"
     WHA69to76@{shape: bow-rect, label: "WHA_minutes/classify_output/WHA69to76_topic_DONE3.csv"};
+    config@{shape: bow-rect, label: "config.yml"};
+    roberta_models@{shape: fr-rect, label: "topic_model/models/roberta_*/"};
 end
 
-subgraph "Figure 1"
+%%subgraph "Additional Labelled Data"
+%%    WHA58to68@{shape: bow-rect, label: "WHA_minutes/classify_output/WHA58to68_topic_DONE3.csv"};
+%%end
+
+subgraph "Figures 3 & 4"
     random_rows@{shape: bow-rect, label: "WHA_minutes/classify_output/roberta/5-5-25interpretability/5-5-25randomRows_2016.csv"};
     row_csvs@{shape: bow-rect, label: "WHA_minutes/classify_output/roberta/5-5-25interpretability/*/row_###.csv"};
     IG_summary_csvs@{shape: bow-rect, label: "data/processed/IG_summary_*.csv"};
@@ -171,43 +176,50 @@ subgraph "Figure 1"
     random_rows --> 1a_IG_generate --> row_csvs;
 
     1b_IG_summarize@{label: "1b_IG_summarize.R"};
-    row_csvs --> 1b_IG_summarize;
-    IG_summary_csvs --> 1b_IG_summarize;
+    row_csvs --> 1b_IG_summarize --> IG_summary_csvs;
+    IG_summary_csvs --> 1b_IG_summarize --> fig3[/Figure 3/];
+    1b_IG_summarize --> fig4[/Figure 4/];
 end
 
 subgraph "Figure 2"
     2_descriptive@{label: "2_descriptive.R"};
-    WHA69to76 --> 2_descriptive;
+    WHA69to76 --> 2_descriptive --> fig2[/Figure 2/];
 end
 
-subgraph "Figures 5 & 6"
-    config@{shape: bow-rect, label: "config.yml"};
-    infectious_csv@{shape: bow-rect, label: "data/input/id_infectious_llama.csv"};
+subgraph "Figure 5"
+    infectious_csv@{shape: bow-rect, label: "data/input/id_infectious_2016.csv"};
     infectious_jsonl@{shape: bow-rect, label: "data/input/id_infectious_2016.jsonl"};
     infectious_sample_jsonl@{shape: bow-rect, label: "data/input/id_infectious_sample_2016.jsonl"};
+    assignment_corrected_jsonl@{shape: bow-rect, label: "data/output/sample/assignment_corrected.jsonl"};
     assignment_corrected@{shape: bow-rect, label: "data/processed/assignment_corrected.csv"};
 
     3a_subtopics_generate@{shape: doc, label: "3a_subtopics_generate.ipynb"};
     config --> 3a_subtopics_generate;
-    infectious_csv --> 3a_subtopics_generate --> infectious_jsonl --> assignment_corrected;
+    WHA69to76 --> 3a_subtopics_generate;
+    infectious_csv --> 3a_subtopics_generate --> infectious_csv;
+    assignment_corrected_jsonl --> 3a_subtopics_generate --> assignment_corrected_jsonl;
+    3a_subtopics_generate --> assignment_corrected;
+    3a_subtopics_generate --> infectious_jsonl;
     3a_subtopics_generate --> infectious_sample_jsonl;
 
     3b_subtopicsPlot@{label: "3b_subtopicsPlot.R"};
     assignment_corrected --> 3b_subtopicsPlot;
-    WHA69to76 --> 3b_subtopicsPlot;
+    WHA69to76 --> 3b_subtopicsPlot --> fig5[/Figure 5/];
+end
 
-    roberta_models@{shape: fr-rect, label: "topic_model/models/roberta_*/"};
+subgraph "Figure 6"
     embeddings_csvs@{shape: bow-rect, label: "WHA_minutes/classify_output/summaries/*_embeddings.csv"}
 
-    4_robertaEmbeddings@{shape: doc, label: "4_robertaEmbeddings.ipynb"};
-    WHA58to68 --> 4_robertaEmbeddings;
-    WHA69to76 --> 4_robertaEmbeddings;
-    roberta_models --> 4_robertaEmbeddings --> embeddings_csvs;
-
-    embeddings_csvs -.-|???| infectious_embeddings;
+    4a_robertaEmbeddings@{shape: doc, label: "4a_robertaEmbeddings.ipynb"};
+    %%WHA58to68 --> 4a_robertaEmbeddings;
+    WHA69to76 --> 4a_robertaEmbeddings;
+    roberta_models --> 4a_robertaEmbeddings --> embeddings_csvs;
 
     infectious_embeddings@{shape: bow-rect, label: "wha_topics_peritz/analysis/summaries/id_infectious_embeddings_fig6.csv"};
-    infectious_embeddings --> 3b_subtopicsPlot;
+
+    4b_fig6@{label: "4b_fig6.R"};
+    embeddings_csvs --> 4b_fig6 --> infectious_embeddings;
+    infectious_embeddings --> 4b_fig6 --> fig6[/Figure 6/];
 end
 ```
 
