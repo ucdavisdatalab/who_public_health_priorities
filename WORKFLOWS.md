@@ -19,13 +19,10 @@ As explained in `README.md`, we use Pixi to manage our Python environments. See
 that file for more details. We do not use an environment manager for R, but our
 code requires the following packages:
 
-* tidyverse
-    - dplyr
-    - ggplot2
-    - purrr
-    - readr
-* stringr
-* uwot
+```R
+# From tidyverse: "dplyr", "ggplot2", "purrr", "reader", "stringr"
+install.packages(c("tidyverse", "uwot"))
+```
 
 
 ## Text Prep
