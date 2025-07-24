@@ -1,0 +1,32 @@
+MANUAL LABELING GUIDE
+
+APPLY TO:
+
+text_prep/data/intermediate/*_topic_manual.csv
+
+
+INSTRUCTIONS:
+
+Each file contains a stratified random sample of 20% texts, denoted "id_manual = 1", for human labeling.
+In each "id_manual = 1" text excerpt, the researcher reads the "text" column and labels the statement as whether or not it pertains to the topics. id_* = 1 if the text pertains to topic and id_* = 0 otherwise.
+
+
+
+The following topic definitions were used:
+
+
+	•	id_infectious = anything mentioning infectious disease, prevention, epidemiological surveillance, data sharing on such, communicable disease (e.g. malaria, HIV, polio, ebola, HPV) and vaccines/vaccination for such, antimicrobial resistance surveillance / tracking / management and antibiotic stewardship.
+	•	id_medaccess = anything mentioning access to medicines & diagnostics, production of medicines & diagnostics, availability of medical goods, regulation of medicine, traditional medicines, accessibility of healthcare resources in conflict zones (e.g. Ukraine, Gaza) - about getting the goods to the people
+	•	id_universal =  universal health care, national health care, access to health care services including for target groups (e.g. refugees, indigenous people, adolescents, women, elderly) - about the system functioning
+	•	id_intellectual = intellectual property (patents, copyrights, trademarks), compulsory licensing, licensing/technology transfer, innovation or commercial use of anything medical and pharmaceutical related, R&D costs for medicine, falsified/counterfeit medical products, branding, “essential medicine” or “essential drugs” status, TRIPS (trade-related aspects of intellectual property rights agreement), WIPO (World Intellectual Property Organization)
+	•	id_nutrition = anything mentioning (under)nutrition, obesity, junk food, food safety, codex alimentarius 
+	•	id_tobaccoalcohol = anything mentioning tobacco, alcohol, illicit drug use or addiction to such, opiate epidemic
+	•	id_noncommunicable = noncommunicable disease and social determinants of health; anything relating to illnesses such as cancer, diabetes, heart disease; infant and maternal mortality; aging population; reproductive healthcare; mental health; disability such as blindness, deafness, etc. 
+
+
+Some other topics that appear in WHA documents but are not included in the topics of interest are: hygiene (access to clean water), budgetary affairs and country contributions, sexual harassment and domestic violence, staffing and personnel at WHO, sustainable development, digital health records (except as it relates to above topics), chemical and hazardous waste management, data and tracking (except as it relates to above topics), health worker training.
+
+Human labeling performed by Lauren Peritz in July and December 2024. Errors may exist. 
+
+
+
