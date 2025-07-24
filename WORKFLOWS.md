@@ -38,12 +38,12 @@ Use the default Pixi environment (e.g., `pixi run ...`) to run this workflow.
 ```mermaid
 graph TD;
 
-raw_pdfs@{shape: bow-rect, label: "text_prep/data/raw/*.pdf"};
-raw_txts@{shape: bow-rect, label: "text_prep/data/intermediate/*.txt"};
-raw_csvs@{shape: bow-rect, label: "text_prep/data/intermediate/*.csv"};
-manual_csvs_blank@{shape: bow-rect, label: "text_prep/data/intermediate/*_topic_manual.csv"};
-manual_csvs@{shape: bow-rect, label: "text_prep/data/intermediate/*_topic_manual.csv"};
-WHA69to76_manual@{shape: bow-rect, label: "text_prep/data/gen/WHA69to76_topic_manual.csv"};
+raw_pdfs@{shape: bow-rect, label: "data/raw/*.pdf"};
+raw_txts@{shape: bow-rect, label: "data/interim/text_prep/*.txt"};
+raw_csvs@{shape: bow-rect, label: "data/interim/text_prep/*.csv"};
+manual_csvs_blank@{shape: bow-rect, label: "data/interim/text_prep/*_topic_manual.csv"};
+manual_csvs@{shape: bow-rect, label: "data/interim/text_prep/*_topic_manual.csv"};
+WHA69to76_manual@{shape: bow-rect, label: "data/processed/WHA69to76_topic_manual.csv"};
 
 x1_wha_extract@{label: "1_wha_extract.py"};
 raw_pdfs --> x1_wha_extract --> raw_txts;
@@ -81,13 +81,13 @@ GPU. Running this workflow with a GPU is substantially faster than without.
 graph TD;
 
 subgraph "Labelled Data"
-    WHA69to76_manual@{shape: bow-rect, label: "text_prep/data/gen/WHA69to76_topic_manual.csv"};
+    WHA69to76_manual@{shape: bow-rect, label: "data/processed/WHA69to76_topic_manual.csv"};
 end
 
 subgraph "RoBERTa Classifier"
-    roberta_models@{shape: fr-rect, label: "topic_model/models/roberta_*/"};
-    roberta_preds@{shape: bow-rect, label: "topic_model/data/intermediate/WHA69to76_roberta_classify_output_*.csv"};
-    WHA69to76_roberta@{shape: bow-rect, label: "topic_model/data/gen/WHA69to76_roberta_topic_DONE.csv"};
+    roberta_models@{shape: fr-rect, label: "models/roberta_*/"};
+    roberta_preds@{shape: bow-rect, label: "data/interim/roberta/WHA69to76_roberta_classify_output_*.csv"};
+    WHA69to76_roberta@{shape: bow-rect, label: "data/processed/WHA69to76_roberta_topic_DONE.csv"};
 
     1_wha_roberta_finetune@{label: "1_wha_roberta_finetune.py"};
     WHA69to76_manual --> 1_wha_roberta_finetune --> roberta_models;
@@ -99,9 +99,9 @@ subgraph "RoBERTa Classifier"
 end
 
 subgraph "BERT Classifier"
-    bert_models@{shape: fr-rect, label: "topic_model/models/bert_*/"};
-    bert_preds@{shape: bow-rect, label: "topic_model/data/intermediate/WHA69to76_bert_classify_output_*.csv"};
-    WHA69to76_bert@{shape: bow-rect, label: "topic_model/data/gen/WHA69to76_bert_topic_DONE.csv"};
+    bert_models@{shape: fr-rect, label: "models/bert_*/"};
+    bert_preds@{shape: bow-rect, label: "data/interim/bert/WHA69to76_bert_classify_output_*.csv"};
+    WHA69to76_bert@{shape: bow-rect, label: "data/processed/WHA69to76_bert_topic_DONE.csv"};
 
     2_wha_bert_finetune@{label: "2_wha_bert_finetune.py"};
     WHA69to76_manual --> 2_wha_bert_finetune --> bert_models;
@@ -143,11 +143,11 @@ pixi run -e gpu python -m datalab.who.llama configs/llama/2025-06-13_llama32.tom
 graph TD;
 
 subgraph "Labelled Data"
-    WHA69to76_manual@{shape: bow-rect, label: "text_prep/data/gen/WHA69to76_topic_manual.csv"};
+    WHA69to76_manual@{shape: bow-rect, label: "data/processed/WHA69to76_topic_manual.csv"};
 end
 
 subgraph "Preprocessing"
-    wha_pre@{shape: bow-rect, label: "outputs/wha_text_prep/topic_manual/2025-06-12T192908_preprocessed.parquet"};
+    wha_pre@{shape: bow-rect, label: "data/interim/2025-06-12T192908_preprocessed.parquet"};
 
     preprocess[datalab.who.preprocess];
     WHA69to76_manual -->|Using datalab.who.io| preprocess --> wha_pre;
@@ -155,7 +155,7 @@ end
 
 subgraph "Llama 3.2"
     llama_config@{shape: doc, label: "configs/2025-06-13_llama32.toml"};
-    llama_preds@{shape: bow-rect, label: "outputs/2025-06-13_llama32/*.csv"};
+    llama_preds@{shape: bow-rect, label: "data/processed/llama32/*.csv"};
 
     llama[datalab.who.llama];
     wha_pre -.-> llama_config --> llama --> llama_preds;
@@ -165,7 +165,7 @@ subgraph "Llama 3.2"
 end
 
 subgraph "Random Forest"
-    rf_balanced_preds@{shape: bow-rect, label: "outputs/notebooks/006_2025-05-16_nu_random-forest-balanced/*.npz"};
+    rf_balanced_preds@{shape: bow-rect, label: "data/processed/random_forest/*.npz"};
 
     rf_balanced@{shape: doc, label: "random-forest-balanced.ipynb"};
     WHA69to76_manual -->|Using datalab.who.io| rf_balanced --> rf_balanced_preds;
@@ -191,9 +191,9 @@ CUDA-compatible GPU.
 graph LR;
 
 subgraph "Inputs"
-    WHA69to76@{shape: bow-rect, label: "WHA_minutes/classify_output/WHA69to76_topic_DONE3.csv"};
-    config@{shape: bow-rect, label: "config.yml"};
-    roberta_models@{shape: fr-rect, label: "topic_model/models/roberta_*/"};
+    WHA69to76@{shape: bow-rect, label: "data/processed/WHA69to76_topic_DONE3.csv"};
+    config@{shape: bow-rect, label: "configs/topicgpt/config.yml"};
+    roberta_models@{shape: fr-rect, label: "models/roberta_*/"};
 end
 
 %%subgraph "Additional Labelled Data"
@@ -201,9 +201,9 @@ end
 %%end
 
 subgraph "Figures 3 & 4"
-    random_rows@{shape: bow-rect, label: "WHA_minutes/classify_output/roberta/5-5-25interpretability/5-5-25randomRows_2016.csv"};
-    row_csvs@{shape: bow-rect, label: "WHA_minutes/classify_output/roberta/5-5-25interpretability/*/row_###.csv"};
-    IG_summary_csvs@{shape: bow-rect, label: "data/processed/IG_summary_*.csv"};
+    random_rows@{shape: bow-rect, label: "data/processed/roberta_interp/5-5-25randomRows_2016.csv"};
+    row_csvs@{shape: bow-rect, label: "data/processed/roberta_interp/*/row_###.csv"};
+    IG_summary_csvs@{shape: bow-rect, label: "data/processed/ig/IG_summary_*.csv"};
 
     1a_IG_generate@{shape: doc, label: "1a_IG_generate.ipynb"};
     WHA69to76 --> 1a_IG_generate --> random_rows;
@@ -221,11 +221,11 @@ subgraph "Figure 2"
 end
 
 subgraph "Figure 5"
-    infectious_csv@{shape: bow-rect, label: "data/input/id_infectious_2016.csv"};
-    infectious_jsonl@{shape: bow-rect, label: "data/input/id_infectious_2016.jsonl"};
-    infectious_sample_jsonl@{shape: bow-rect, label: "data/input/id_infectious_sample_2016.jsonl"};
-    assignment_corrected_jsonl@{shape: bow-rect, label: "data/output/sample/assignment_corrected.jsonl"};
-    assignment_corrected@{shape: bow-rect, label: "data/processed/assignment_corrected.csv"};
+    infectious_csv@{shape: bow-rect, label: "data/interim/topicgpt/id_infectious_2016.csv"};
+    infectious_jsonl@{shape: bow-rect, label: "data/interim/topicgpt/id_infectious_2016.jsonl"};
+    infectious_sample_jsonl@{shape: bow-rect, label: "data/interim/topicgpt/id_infectious_sample_2016.jsonl"};
+    assignment_corrected_jsonl@{shape: bow-rect, label: "data/processed/topicgpt/assignment_corrected.jsonl"};
+    assignment_corrected@{shape: bow-rect, label: "data/processed/topicgpt/assignment_corrected.csv"};
 
     3a_subtopics_generate@{shape: doc, label: "3a_subtopics_generate.ipynb"};
     config --> 3a_subtopics_generate;
@@ -242,14 +242,14 @@ subgraph "Figure 5"
 end
 
 subgraph "Figure 6"
-    embeddings_csvs@{shape: bow-rect, label: "WHA_minutes/classify_output/summaries/*_embeddings.csv"}
+    embeddings_csvs@{shape: bow-rect, label: "data/processed/roberta_embed/*_embeddings.csv"}
 
     4a_robertaEmbeddings@{shape: doc, label: "4a_robertaEmbeddings.ipynb"};
     %%WHA58to68 --> 4a_robertaEmbeddings;
     WHA69to76 --> 4a_robertaEmbeddings;
     roberta_models --> 4a_robertaEmbeddings --> embeddings_csvs;
 
-    infectious_embeddings@{shape: bow-rect, label: "wha_topics_peritz/analysis/summaries/id_infectious_embeddings_fig6.csv"};
+    infectious_embeddings@{shape: bow-rect, label: "data/interim/fig6/id_infectious_embeddings_fig6.csv"};
 
     4b_fig6@{label: "4b_fig6.R"};
     embeddings_csvs --> 4b_fig6 --> infectious_embeddings;
