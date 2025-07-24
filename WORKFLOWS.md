@@ -20,7 +20,7 @@ that file for more details. We do not use an environment manager for R, but our
 code requires the following packages:
 
 ```R
-# From tidyverse: "dplyr", "ggplot2", "purrr", "reader", "stringr"
+# From tidyverse: "dplyr", "ggplot2", "purrr", "readr", "stringr"
 install.packages(c("tidyverse", "uwot"))
 ```
 
