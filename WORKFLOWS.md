@@ -1,0 +1,214 @@
+# Workflows
+
+<!--
+```
+src/
+├── datalab/
+│   └── who/           Our package.
+├── prompt/            Prompts for LLMs.
+├── text_prep/         Code to prepare WHA/industry docs for analysis.
+└── topic_model/       Code to classify WHA documents by category.
+```
+-->
+
+
+## Text Prep
+
+We use this workflow to convert the raw PDF documents into CSVs that are ready
+for classification and analysis.
+
+<details>
+<summary>Click to view diagram</summary>
+
+```mermaid
+graph TD;
+
+raw_pdfs@{shape: bow-rect, label: "text_prep/data/raw/*.pdf"};
+raw_txts@{shape: bow-rect, label: "text_prep/data/intermediate/*.txt"};
+raw_csvs@{shape: bow-rect, label: "text_prep/data/intermediate/*.csv"};
+manual_csvs_blank@{shape: bow-rect, label: "text_prep/data/intermediate/*_topic_manual.csv"};
+manual_csvs@{shape: bow-rect, label: "text_prep/data/intermediate/*_topic_manual.csv"};
+WHA69to76_manual@{shape: bow-rect, label: "text_prep/data/gen/WHA69to76_topic_manual.csv"};
+
+x1_wha_extract@{label: "1_wha_extract.py"};
+raw_pdfs --> x1_wha_extract --> raw_txts;
+raw_txts --> x1_wha_extract --> raw_csvs;
+
+2_wha_sample@{label: "2_wha_sample.R"};
+raw_csvs --> 2_wha_sample --> manual_csvs_blank;
+
+manual_labeling@{shape: trap-t, label: "Manual Labeling"};
+manual_csvs_blank --> manual_labeling --> manual_csvs;
+
+3_wha_combine_clean@{label: "3_wha_combine_clean.R"};
+manual_csvs --> 3_wha_combine_clean --> WHA69to76_manual;
+```
+
+</details>
+
+
+## BERT & RoBERTa Classifiers
+
+We use this workflow to classify the prepared documents into our predefined
+categories with:
+
+1. BERT embeddings as features
+2. RoBERTa embeddings as features
+
+<details>
+<summary>Click to view diagram</summary>
+
+```mermaid
+graph TD;
+
+subgraph "Labelled Data"
+    WHA69to76_manual@{shape: bow-rect, label: "text_prep/data/gen/WHA69to76_topic_manual.csv"};
+end
+
+subgraph "RoBERTa Classifier"
+    roberta_models@{shape: fr-rect, label: "topic_model/models/roberta_*/"};
+    roberta_preds@{shape: bow-rect, label: "topic_model/data/intermediate/WHA69to76_roberta_classify_output_*.csv"};
+    WHA69to76_roberta@{shape: bow-rect, label: "topic_model/data/gen/WHA69to76_roberta_topic_DONE.csv"};
+
+    1_wha_roberta_finetune@{label: "1_wha_roberta_finetune.py"};
+    WHA69to76_manual --> 1_wha_roberta_finetune --> roberta_models;
+    roberta_models --> 1_wha_roberta_finetune --> roberta_preds;
+
+    3_combine-topics-RoBERTa@{label: "3_combine-topics-RoBERTa.R"};
+    roberta_preds --> 3_combine-topics-RoBERTa --> WHA69to76_roberta;
+    WHA69to76_manual --> 3_combine-topics-RoBERTa;
+end
+
+subgraph "BERT Classifier"
+    bert_models@{shape: fr-rect, label: "topic_model/models/bert_*/"};
+    bert_preds@{shape: bow-rect, label: "topic_model/data/intermediate/WHA69to76_bert_classify_output_*.csv"};
+    WHA69to76_bert@{shape: bow-rect, label: "topic_model/data/gen/WHA69to76_bert_topic_DONE.csv"};
+
+    2_wha_bert_finetune@{label: "2_wha_bert_finetune.py"};
+    WHA69to76_manual --> 2_wha_bert_finetune --> bert_models;
+    bert_models --> 2_wha_bert_finetune --> bert_preds;
+
+    4_combine-topics-BERT@{label: "4_combine-topics-BERT.R"};
+    bert_preds --> 4_combine-topics-BERT --> WHA69to76_bert;
+    WHA69to76_manual --> 4_combine-topics-BERT;
+end
+```
+
+</details>
+
+
+## Random Forest & Llama Classifiers
+
+We use this workflow to classify the prepared documents into our predefined
+categories with:
+
+1. TF-IDF embeddings as features in a random forest
+2. By prompting Llama 3.2
+
+<details>
+<summary>Click to view diagram</summary>
+
+```mermaid
+graph TD;
+
+    subgraph "Labelled Data"
+        %% 20% manually labeled;
+        wha_69_76_v2@{shape: bow-rect, label: "data/wha_text_prep/topic_manual/WHA69to76_topic_manual_done2.csv"};
+    end
+
+    subgraph "Preprocessing"
+        wha_pre@{shape: bow-rect, label: "outputs/wha_text_prep/topic_manual/2025-06-12T192908_preprocessed.parquet"};
+
+        preprocess[datalab.who.preprocess];
+        wha_69_76_v2 -->|Using datalab.who.io| preprocess --> wha_pre;
+    end
+
+    subgraph "Llama 3.2"
+        llama_config@{shape: doc, label: "configs/2025-06-13_llama32.toml"};
+        llama_preds@{shape: bow-rect, label: "outputs/2025-06-13_llama32/*.csv"};
+
+        llama[datalab.who.llama];
+        wha_pre -.-> llama_config --> llama --> llama_preds;
+
+        nb022@{shape: doc, label: "022_2025-06-13_nu_llama-results.ipynb"};
+        llama_preds -->|Using datalab.who.llama.collate| nb022;
+    end
+
+    subgraph "Random Forest"
+        rf_balanced_preds@{shape: bow-rect, label: "outputs/notebooks/006_2025-05-16_nu_random-forest-balanced/*.npz"};
+
+        rf_balanced@{shape: doc, label: "006_2025-05-16_nu_random-forest-balanced.ipynb"};
+        wha_69_76_v2 -->|Using datalab.who.io| rf_balanced --> rf_balanced_preds;
+    end
+```
+
+</details>
+
+
+## Interpretability
+
+We use this workflow to try to interpret the behavior of the RoBERTa
+classifier.
+
+<details>
+<summary>Click to view diagram</summary>
+
+```mermaid
+graph TD;
+
+subgraph "Labelled Data"
+    WHA58to68@{shape: bow-rect, label: "WHA_minutes/classify_output/WHA58to68_topic_DONE3.csv"};
+    WHA69to76@{shape: bow-rect, label: "WHA_minutes/classify_output/WHA69to76_topic_DONE3.csv"};
+end
+
+subgraph "Figure 1"
+    random_rows@{shape: bow-rect, label: "WHA_minutes/classify_output/roberta/5-5-25interpretability/5-5-25randomRows_2016.csv"};
+    row_csvs@{shape: bow-rect, label: "WHA_minutes/classify_output/roberta/5-5-25interpretability/*/row_###.csv"};
+    IG_summary_csvs@{shape: bow-rect, label: "data/processed/IG_summary_*.csv"};
+
+    1a_IG_generate@{shape: doc, label: "1a_IG_generate.ipynb"};
+    WHA69to76 --> 1a_IG_generate --> random_rows;
+    random_rows --> 1a_IG_generate --> row_csvs;
+
+    1b_IG_summarize@{label: "1b_IG_summarize.R"};
+    row_csvs --> 1b_IG_summarize;
+    IG_summary_csvs --> 1b_IG_summarize;
+end
+
+subgraph "Figure 2"
+    2_descriptive@{label: "2_descriptive.R"};
+    WHA69to76 --> 2_descriptive;
+end
+
+subgraph "Figures 5 & 6"
+    config@{shape: bow-rect, label: "config.yml"};
+    infectious_csv@{shape: bow-rect, label: "data/input/id_infectious_llama.csv"};
+    infectious_jsonl@{shape: bow-rect, label: "data/input/id_infectious_2016.jsonl"};
+    infectious_sample_jsonl@{shape: bow-rect, label: "data/input/id_infectious_sample_2016.jsonl"};
+    assignment_corrected@{shape: bow-rect, label: "data/processed/assignment_corrected.csv"};
+
+    3a_subtopics_generate@{shape: doc, label: "3a_subtopics_generate.ipynb"};
+    config --> 3a_subtopics_generate;
+    infectious_csv --> 3a_subtopics_generate --> infectious_jsonl --> assignment_corrected;
+    3a_subtopics_generate --> infectious_sample_jsonl;
+
+    3b_subtopicsPlot@{label: "3b_subtopicsPlot.R"};
+    assignment_corrected --> 3b_subtopicsPlot;
+    WHA69to76 --> 3b_subtopicsPlot;
+
+    roberta_models@{shape: fr-rect, label: "topic_model/models/roberta_*/"};
+    embeddings_csvs@{shape: bow-rect, label: "WHA_minutes/classify_output/summaries/*_embeddings.csv"}
+
+    4_robertaEmbeddings@{shape: doc, label: "4_robertaEmbeddings.ipynb"};
+    WHA58to68 --> 4_robertaEmbeddings;
+    WHA69to76 --> 4_robertaEmbeddings;
+    roberta_models --> 4_robertaEmbeddings --> embeddings_csvs;
+
+    embeddings_csvs -.-|???| infectious_embeddings;
+
+    infectious_embeddings@{shape: bow-rect, label: "wha_topics_peritz/analysis/summaries/id_infectious_embeddings_fig6.csv"};
+    infectious_embeddings --> 3b_subtopicsPlot;
+end
+```
+
+</details>
