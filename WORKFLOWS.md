@@ -17,6 +17,8 @@ src/
 We use this workflow to convert the raw PDF documents into CSVs that are ready
 for classification and analysis.
 
+Use the default Pixi environment (e.g., `pixi run ...`) to run this workflow.
+
 <details>
 <summary>Click to view diagram</summary>
 
@@ -54,6 +56,10 @@ categories with:
 
 1. BERT embeddings as features
 2. RoBERTa embeddings as features
+
+Use the `cpu` or `gpu` Pixi environment (e.g., `pixi run -e cpu ...`) to run
+this workflow, depending on whether or not your computer has a GPU. Running
+this workflow with a GPU is substantially faster than without.
 
 <details>
 <summary>Click to view diagram</summary>
@@ -105,6 +111,10 @@ categories with:
 1. TF-IDF embeddings as features in a random forest
 2. By prompting Llama 3.2
 
+Use the `cpu` or `gpu` Pixi environment (e.g., `pixi run -e cpu ...`) to run
+this workflow, depending on whether or not your computer has a CUDA-compatible
+GPU. Running this workflow with a GPU is substantially faster than without.
+
 <details>
 <summary>Click to view diagram</summary>
 
@@ -149,6 +159,10 @@ graph TD;
 
 We use this workflow to try to interpret the behavior of the RoBERTa
 classifier.
+
+Use the `topicgpt` Pixi environment (e.g., `pixi run -e topicgpt ...`) to run
+this workflow. We've only tested this environment on a computer with a
+CUDA-compatible GPU.
 
 <details>
 <summary>Click to view diagram</summary>
