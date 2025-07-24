@@ -54,6 +54,7 @@ for (topic in topicList) {
     summarize(count = n(),
               meanScore = mean(score))
   
+  # write.csv(tokenStats, file = paste0("./outputs/IG_summary_", topic, ".csv"), row.names = FALSE)
   print(paste0("Top 20 tokens contributing to being classified as ", topic))
   tmp <- tokenStats %>%
     filter(count > 8) %>% # only consider top 20% of tokens that appeared the most (these appeared at least 9 times; ignore other rare tokens)
@@ -83,6 +84,9 @@ for (topic in topicList) {
 
 ################################## Fig 4 only ##################################
 # only run this code to use intermediate data sets to produce fig 4 directly  
+# NOTE: intermediate data sets are produced using the same for loop above (line 31),
+# but uncommenting write.csv line (line 57), and commenting out the remaining lines
+# in the loop (lines 58-82)
 rm(list = ls()); gc()
 library(dplyr)
 
