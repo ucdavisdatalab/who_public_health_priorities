@@ -201,7 +201,7 @@ end
 %%end
 
 subgraph "Figures 3 & 4"
-    random_rows@{shape: bow-rect, label: "data/processed/roberta_interp/5-5-25randomRows_2016.csv"};
+    random_rows@{shape: bow-rect, label: "data/interim/roberta_interp/5-5-25randomRows_2016.csv"};
     row_csvs@{shape: bow-rect, label: "data/processed/roberta_interp/*/row_###.csv"};
     IG_summary_csvs@{shape: bow-rect, label: "data/processed/ig/IG_summary_*.csv"};
 
