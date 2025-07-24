@@ -161,14 +161,14 @@ graph TD;
         llama[datalab.who.llama];
         wha_pre -.-> llama_config --> llama --> llama_preds;
 
-        nb022@{shape: doc, label: "022_2025-06-13_nu_llama-results.ipynb"};
+        nb022@{shape: doc, label: "llama-results.ipynb"};
         llama_preds -->|Using datalab.who.llama.collate| nb022;
     end
 
     subgraph "Random Forest"
         rf_balanced_preds@{shape: bow-rect, label: "outputs/notebooks/006_2025-05-16_nu_random-forest-balanced/*.npz"};
 
-        rf_balanced@{shape: doc, label: "006_2025-05-16_nu_random-forest-balanced.ipynb"};
+        rf_balanced@{shape: doc, label: "random-forest-balanced.ipynb"};
         wha_69_76_v2 -->|Using datalab.who.io| rf_balanced --> rf_balanced_preds;
     end
 ```
