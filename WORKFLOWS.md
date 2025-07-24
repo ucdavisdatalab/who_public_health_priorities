@@ -142,35 +142,34 @@ pixi run -e gpu python -m datalab.who.llama configs/llama/2025-06-13_llama32.tom
 ```mermaid
 graph TD;
 
-    subgraph "Labelled Data"
-        %% 20% manually labeled;
-        wha_69_76_v2@{shape: bow-rect, label: "data/wha_text_prep/topic_manual/WHA69to76_topic_manual_done2.csv"};
-    end
+subgraph "Labelled Data"
+    WHA69to76_manual@{shape: bow-rect, label: "text_prep/data/gen/WHA69to76_topic_manual.csv"};
+end
 
-    subgraph "Preprocessing"
-        wha_pre@{shape: bow-rect, label: "outputs/wha_text_prep/topic_manual/2025-06-12T192908_preprocessed.parquet"};
+subgraph "Preprocessing"
+    wha_pre@{shape: bow-rect, label: "outputs/wha_text_prep/topic_manual/2025-06-12T192908_preprocessed.parquet"};
 
-        preprocess[datalab.who.preprocess];
-        wha_69_76_v2 -->|Using datalab.who.io| preprocess --> wha_pre;
-    end
+    preprocess[datalab.who.preprocess];
+    WHA69to76_manual -->|Using datalab.who.io| preprocess --> wha_pre;
+end
 
-    subgraph "Llama 3.2"
-        llama_config@{shape: doc, label: "configs/2025-06-13_llama32.toml"};
-        llama_preds@{shape: bow-rect, label: "outputs/2025-06-13_llama32/*.csv"};
+subgraph "Llama 3.2"
+    llama_config@{shape: doc, label: "configs/2025-06-13_llama32.toml"};
+    llama_preds@{shape: bow-rect, label: "outputs/2025-06-13_llama32/*.csv"};
 
-        llama[datalab.who.llama];
-        wha_pre -.-> llama_config --> llama --> llama_preds;
+    llama[datalab.who.llama];
+    wha_pre -.-> llama_config --> llama --> llama_preds;
 
-        nb022@{shape: doc, label: "llama-results.ipynb"};
-        llama_preds -->|Using datalab.who.llama.collate| nb022;
-    end
+    nb022@{shape: doc, label: "llama-results.ipynb"};
+    llama_preds -->|Using datalab.who.llama.collate| nb022;
+end
 
-    subgraph "Random Forest"
-        rf_balanced_preds@{shape: bow-rect, label: "outputs/notebooks/006_2025-05-16_nu_random-forest-balanced/*.npz"};
+subgraph "Random Forest"
+    rf_balanced_preds@{shape: bow-rect, label: "outputs/notebooks/006_2025-05-16_nu_random-forest-balanced/*.npz"};
 
-        rf_balanced@{shape: doc, label: "random-forest-balanced.ipynb"};
-        wha_69_76_v2 -->|Using datalab.who.io| rf_balanced --> rf_balanced_preds;
-    end
+    rf_balanced@{shape: doc, label: "random-forest-balanced.ipynb"};
+    WHA69to76_manual -->|Using datalab.who.io| rf_balanced --> rf_balanced_preds;
+end
 ```
 
 </details>
