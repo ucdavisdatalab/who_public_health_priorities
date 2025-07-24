@@ -15,6 +15,18 @@ Documentation for specific files within a workflow is inside of those files.
 For modules in our `datalab.who` package, you can also use Python's built-in
 `help` function after importing the package.
 
+As explained in `README.md`, we use Pixi to manage our Python environments. See
+that file for more details. We do not use an environment manager for R, but our
+code requires the following packages:
+
+* tidyverse
+    - dplyr
+    - ggplot2
+    - purrr
+    - readr
+* stringr
+* uwot
+
 
 ## Text Prep
 
