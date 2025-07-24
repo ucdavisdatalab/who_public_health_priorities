@@ -11,6 +11,10 @@ src/
 ```
 -->
 
+Documentation for specific files within a workflow is inside of those files.
+For modules in our `datalab.who` package, you can also use Python's built-in
+`help` function after importing the package.
+
 
 ## Text Prep
 
@@ -58,8 +62,8 @@ categories with:
 2. RoBERTa embeddings as features
 
 Use the `cpu` or `gpu` Pixi environment (e.g., `pixi run -e cpu ...`) to run
-this workflow, depending on whether or not your computer has a GPU. Running
-this workflow with a GPU is substantially faster than without.
+this workflow, depending on whether or not your computer has a CUDA-compatible
+GPU. Running this workflow with a GPU is substantially faster than without.
 
 <details>
 <summary>Click to view diagram</summary>
@@ -113,7 +117,15 @@ categories with:
 
 Use the `cpu` or `gpu` Pixi environment (e.g., `pixi run -e cpu ...`) to run
 this workflow, depending on whether or not your computer has a CUDA-compatible
-GPU. Running this workflow with a GPU is substantially faster than without.
+GPU. Running the Llama (but not random forest) part of this workflow with a GPU
+is substantially faster than without.
+
+Run the Python modules `datalab.who.*` in this workflow with `python -m`. For
+example:
+
+```
+pixi run -e gpu python -m datalab.who.llama configs/llama/2025-06-13_llama32.toml
+```
 
 <details>
 <summary>Click to view diagram</summary>
