@@ -33,7 +33,7 @@ def main(path, out_path, new_schema):
     if out_path is None:
         now = io.datetime_now()
         out_path = Path(
-            f"outputs/wha_text_prep/topic_manual/{now}_preprocessed.parquet"
+            f"data/interim/{now}_preprocessed.parquet"
         )
     out_path.parent.mkdir(parents = True, exist_ok = True)
     wha.write_parquet(out_path)
