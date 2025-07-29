@@ -1,26 +1,26 @@
 # --- Base Path ---
 # verbose: whether to print out module details or not
-# ----------------- 
-verbose: True 
+# -----------------
+verbose: True
 
 # --- Data Path ---
 # data_sample: input file (.jsonl format)
 # content: each file should have a text, and optionally id and label columns
-# ----------------- 
-# data_sample: "data/input/id_infectious_sample_2016.jsonl" # use this for topic generation
-data_sample: "data/input/id_infectious_2016.jsonl" # use this for assignment 
+# -----------------
+# data_sample: "data/interim/topicgpt/id_infectious_sample_2016.jsonl" # use this for topic generation
+data_sample: "data/interim/topicgpt/id_infectious_2016.jsonl" # use this for assignment
 
 # --- Generation ---
 # prompt: prompt to generate 1st-level topics
 # seed: seed topics (TODO: modify to fit your conception of the data)
 # output: output file containing texts and their corresponding generated topics
 # topic_output: md file containing all generated topics
-# ----------------- 
+# -----------------
 generation:
-  prompt: "prompt/generation_1_infectious.txt"
-  seed: "prompt/seed_1_infectious.md"      
-  output: "data/output/sample/generation_1_infectious.jsonl"
-  topic_output: "data/output/sample/generation_1_infectious.md"
+  prompt: "configs/topicgpt/prompt/generation_1_infectious.txt"
+  seed: "configs/topicgpt/prompt/seed_1_infectious.md"
+  output: "data/interim/topicgpt/generation_1_infectious.jsonl"
+  topic_output: "data/interim/topicgpt/generation_1_infectious.md"
 
 # --- Refinement ---
 # refining_topics: whether to refine topics or not
@@ -31,11 +31,11 @@ generation:
 # remove: whether to remove topics with low frequency (occurring <1% of the time)
 refining_topics: False
 refinement:
-  prompt: "prompt/refinement_infectious.txt"
-  output: "data/output/sample/refinement_infectious.jsonl"
-  topic_output: "data/output/sample/refinement_infectious.md"
-  mapping_file: "data/output/sample/refinement_mapping_infectious.json"
-  remove: True      
+  prompt: "configs/topicgpt/prompt/refinement_infectious.txt"
+  output: "data/interim/topicgpt/refinement_infectious.jsonl"
+  topic_output: "data/interim/topicgpt/refinement_infectious.md"
+  mapping_file: "data/interim/topicgpt/refinement_mapping_infectious.json"
+  remove: True
 
 # --- Subtopic Generation ---
 # generate_subtopics: whether to generate subtopics or not
@@ -45,22 +45,22 @@ refinement:
 # ---------------------------
 generate_subtopics: False
 generation_2:
-  prompt: "prompt/generation_2.txt"
-  output: "data/output/sample/generation_2.jsonl"
-  topic_output: "data/output/sample/generation_2.md"
+  prompt: "configs/topicgpt/prompt/generation_2.txt"
+  output: "data/interim/topicgpt/generation_2.jsonl"
+  topic_output: "data/interim/topicgpt/generation_2.md"
 
 # --- Assignment ---
 # prompt: prompt to assign topics to documents
 # output: output of topic assignment
 # ------------------
 assignment:
-  prompt: "prompt/assignment.txt"
-  output: "data/output/sample/assignment.jsonl"
+  prompt: "configs/topicgpt/prompt/assignment.txt"
+  output: "data/interim/topicgpt/assignment.jsonl"
 
 # --- Correction ---
 # prompt: prompt to correct topics
 # output: output of topic correction
 # ------------------
 correction:
-  prompt: "prompt/correction.txt"
-  output: "data/output/sample/assignment_corrected.jsonl"
+  prompt: "configs/topicgpt/prompt/correction.txt"
+  output: "data/interim/topicgpt/assignment_corrected.jsonl"

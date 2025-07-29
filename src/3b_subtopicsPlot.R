@@ -2,10 +2,12 @@
 
 # code for Figure 5
 rm(list = ls()); gc()
-library(dplyr); library(ggplot2)
-topicAssignments <- read.csv("../data/processed/assignment_corrected.csv")
+library(dplyr)
+library(ggplot2)
 
-whaTC <- read.csv("/Users/xtai/Library/CloudStorage/Box-Box/IndustryStandards/wha_topics_peritz/output/WHA69to76_topic_DONE3.csv") # row number should start from 10837
+topicAssignments <- read.csv("data/processed/topicgpt/assignment_corrected.csv")
+
+whaTC <- read.csv("data/prcessed/WHA69to76_topic_DONE3.csv") # row number should start from 10837
 whaTC$row_number <- 10837:(10837 + nrow(whaTC) - 1)
 
 topicAssignments <- topicAssignments %>%
@@ -31,7 +33,7 @@ topicYear <- topicAssignments %>%
   left_join(yearCounts) %>%
   mutate(prop = numStatements/numYear)
 
-pdf("../output/fig5_topics.pdf", width = 8, height = 5)
+pdf("figures/fig5_topics.pdf", width = 8, height = 5)
 forPlot <- topicYear %>%
   ungroup() %>%
   tidyr::complete(year, output_topics, fill = list(prop = 0)) %>%
@@ -41,7 +43,7 @@ forPlot <- topicYear %>%
       c(sort(lvls), "None")  # Alphabetical order, but "None" last
     })
   ) %>%
-  mutate(text_color = ifelse(prop * 100 > 35, "black", "white")) 
+  mutate(text_color = ifelse(prop * 100 > 35, "black", "white"))
 forPlot %>%
   ggplot(aes(x = year, y = output_topics, fill = prop*100)) +
   theme_minimal() +
