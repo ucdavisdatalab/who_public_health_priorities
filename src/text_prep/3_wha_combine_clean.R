@@ -2,12 +2,14 @@
 ## Author: Lauren Peritz
 ## Update: 2025 July 14
 ## Sequence: Run after executing:
-                    # 1_wha_extract.py, 
-                    # 2_wha_sample.R, and 
+                    # 1_wha_extract.py,
+                    # 2_wha_sample.R, and
                     # performing human-labeling of training sample
 ## Purpose: clean up and combine data for LLM
 
-setwd("~/Documents/IndustryStandards/LP_git")
+# NOTE: Change directory to wherever this project is saved.
+setwd("~/who_public_health_priorities/")
+
 set.seed(1234)
 library(tidyverse)
 
@@ -15,14 +17,14 @@ library(tidyverse)
 #### 3. CLEAN UP HUMAN-LABELED DATA AND COMBINE FOR LLM --------------
 
 # load wha meeting minutes
-A69 <- read.csv("text_prep/data/intermediate/A69_topic_manual.csv")
-A70 <- read.csv("text_prep/data/intermediate/A70_topic_manual.csv")
-A71 <- read.csv("text_prep/data/intermediate/A71_topic_manual.csv")
-A72 <- read.csv("text_prep/data/intermediate/A72_topic_manual.csv")
-A73 <- read.csv("text_prep/data/intermediate/A73_topic_manual.csv")
-A74 <- read.csv("text_prep/data/intermediate/A74_topic_manual.csv")
-A75 <- read.csv("text_prep/data/intermediate/A75_topic_manual.csv")
-A76 <- read.csv("text_prep/data/intermediate/A76_topic_manual.csv")
+A69 <- read.csv("data/interim/text_prep/A69_topic_manual.csv")
+A70 <- read.csv("data/interim/text_prep/A70_topic_manual.csv")
+A71 <- read.csv("data/interim/text_prep/A71_topic_manual.csv")
+A72 <- read.csv("data/interim/text_prep/A72_topic_manual.csv")
+A73 <- read.csv("data/interim/text_prep/A73_topic_manual.csv")
+A74 <- read.csv("data/interim/text_prep/A74_topic_manual.csv")
+A75 <- read.csv("data/interim/text_prep/A75_topic_manual.csv")
+A76 <- read.csv("data/interim/text_prep/A76_topic_manual.csv")
 
 # Add meeting years
 A69$year = 2016
@@ -41,8 +43,8 @@ d$num <- 1:nrow(d) # text chunk ID
 d$source_num <- paste(d$source,d$id_num, sep="_")
 
 d <- subset(d, select = c("num", "source", "id_num", "source_num", "year", "representative_from", "text",
-                           "id_manual", "id_infectious", "id_medaccess", "id_universal", 
-                           "id_intellectual", "id_nutrition", "id_tobaccoalcohol", "id_noncommunicable")) 
+                           "id_manual", "id_infectious", "id_medaccess", "id_universal",
+                           "id_intellectual", "id_nutrition", "id_tobaccoalcohol", "id_noncommunicable"))
 
 ## tidy up idiosyncracies in data
 
@@ -85,7 +87,7 @@ d$representative_from <- ifelse((d$representative_from =="HANDICAP INTERNATIONAL
 d$representative_from <- ifelse((d$representative_from =="INTERNATIONAL ASSOCIATION FOR HOSPICE AND PALLIATIVE CARE, INC."|d$representative_from=="INTERNATIONAL ASSOCIATION FOR HOSPICE AND PALLIEATIVE CARE INC."), "INTERNATIONAL ASSOCIATION FOR HOSPICE AND PALLIATIVE CARE INC.", d$representative_from)
 d$representative_from <- ifelse((d$representative_from =="CARITAS INTERNATIONAL"), "CARITAS INTERNATIONALIS" , d$representative_from)
 
- 
+
 
 # check
 sort(unique(d$representative_from))
@@ -93,5 +95,5 @@ head(d)
 
 
 ## save full file
-write.csv(d, "text_prep/data/gen/WHA69to76_topic_manual.csv", row.names = F, na="")
+write.csv(d, "data/processed/WHA69to76_topic_manual.csv", row.names = F, na="")
 
