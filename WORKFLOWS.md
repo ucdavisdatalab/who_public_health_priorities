@@ -1,15 +1,14 @@
 # Workflows
 
-<!--
 ```
+notebooks/             Notebooks for random forest & Lllama classifiers.
 src/
+├── bert_roberta/      Code to classify WHA documents by category.
 ├── datalab/
 │   └── who/           Our package.
-├── prompt/            Prompts for LLMs.
-├── text_prep/         Code to prepare WHA/industry docs for analysis.
-└── topic_model/       Code to classify WHA documents by category.
+├── interp/            Code to generate interpretability results & figures.
+└── text_prep/         Code to prepare WHA/industry docs for analysis.
 ```
--->
 
 Documentation for specific files within a workflow is inside of those files.
 For modules in our `datalab.who` package, you can also use Python's built-in
@@ -23,6 +22,11 @@ code requires the following packages:
 # From tidyverse: "dplyr", "ggplot2", "purrr", "readr", "stringr"
 install.packages(c("tidyverse", "uwot"))
 ```
+
+All Python modules, `.py` files, and `.R` files are designed to be run at the
+root (top-level) of this repository. All notebooks are designed to run in
+place. Occasionally, it might be necessary to set the working directory at the
+beginning of a script; we've added a `NOTE` comment for most of these cases.
 
 
 ## Text Prep
