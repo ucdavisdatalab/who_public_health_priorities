@@ -2,13 +2,13 @@
 ## Author: Lauren Peritz
 ## Update: 2025 July 14
 ## Sequence: Run after executing 2_wha_bert_finetune.py for every topic
-## Purpose: Combine topic classification results from BERT models 
+## Purpose: Combine topic classification results from BERT models
 
 
 rm(list=ls(all=T))
 
-# Set your directory here
-setwd("/Users/lperitz/Documents/IndustryStandards/LP_git")
+# NOTE: Change directory to wherever this project is saved.
+setwd("~/who_public_health_priorities/")
 
 
 ## LOAD CLASSIFICATION DATA ------------------------------
@@ -57,12 +57,12 @@ d_int$int_score <- as.numeric(gsub(".*'score': ([0-9.]+).*", "\\1", d_int$id_int
 nut <- gsub(".*'label': '(.*?)'.*", "\\1", d_nut$id_nutrition)
 d_nut$nut_b <- ifelse(nut=="id_nutrition",1,0)
 d_nut$nut_score <- as.numeric(gsub(".*'score': ([0-9.]+).*", "\\1", d_nut$id_nutrition))
- 
+
 # id_tobaccoalcohol
 tob <- gsub(".*'label': '(.*?)'.*", "\\1", d_tob$id_tobaccoalcohol)
 d_tob$tob_b <- ifelse(tob=="id_tobaccoalcohol",1,0)
 d_tob$tob_score <- as.numeric(gsub(".*'score': ([0-9.]+).*", "\\1", d_tob$id_tobaccoalcohol))
- 
+
 # id_noncommunicable
 non <- gsub(".*'label': '(.*?)'.*", "\\1", d_non$id_noncommunicable)
 d_non$non_b <- ifelse(non=="id_tobaccoalcohol",1,0)
@@ -95,7 +95,7 @@ colnames(d_class)[9:15]<-c("id_infectious","id_medaccess","id_universal","id_int
 #### COMBINE WITH TRAINING DATA ----------------------------------------
 # Human labeled sample used to fine-tune RoBERTa models
 
-d_train <- read.csv("text_prep/data/gen/WHA69to76_topic_manual.csv")
+d_train <- read.csv("data/processed/WHA69to76_topic_manual.csv")
 d_train <- subset(d_train, id_manual==1, select = c("num","source","id_num","source_num","year",
                                           "representative_from","text","id_manual",
                                           "id_infectious","id_medaccess","id_universal",
@@ -113,14 +113,14 @@ d_train$non_score <- NA
 # Check columns match
 names(d_class)==names(d_train)
 
-# combine training (hand labeled) and modeled (predicted) data 
+# combine training (hand labeled) and modeled (predicted) data
 d_all <- rbind(d_train,d_class)
 d_all <- d_all[order(d_all$num),]
 
 View(d_all)
 
-# Save 
-write.csv(d_all, "topic_model/data/gen/WHA69to76_bert_topic_DONE.csv", row.names = F)
+# Save
+write.csv(d_all, "data/processed/WHA69to76_bert_topic_DONE.csv", row.names = F)
 
 # tidy up
 rm(d, d_class, d_train, d_inf, d_int, d_med, d_uni, d_non, d_nut, d_tob, inf, intel, med, uni, non, nut, tob)

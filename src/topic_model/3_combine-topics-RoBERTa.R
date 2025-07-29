@@ -2,25 +2,25 @@
 ## Author: Lauren Peritz
 ## Update: 2025 July 14
 ## Sequence: Run after executing 1_wha_roberta_finetune.py for every topic
-## Purpose: Combine topic classification results from RoBERTa models 
+## Purpose: Combine topic classification results from RoBERTa models
 
 
 rm(list=ls(all=T))
 
-# Set your directory here
-setwd("/Users/lperitz/Documents/IndustryStandards/LP_git")
+# NOTE: Change directory to wherever this project is saved.
+setwd("~/who_public_health_priorities/")
 
 
 ## LOAD CLASSIFICATION DATA ------------------------------
 # These are the topic classification results from RoBERTa models
 
-d_inf <- read.csv("topic_model/data/intermediate/WHA69to76_roberta_classify_output_id_infectious.csv")
-d_med <- read.csv("topic_model/data/intermediate/WHA69to76_roberta_classify_output_id_medaccess.csv")
-d_uni <- read.csv("topic_model/data/intermediate/WHA69to76_roberta_classify_output_id_universal.csv")
-d_int <- read.csv("topic_model/data/intermediate/WHA69to76_roberta_classify_output_id_intellectual.csv")
-d_nut <- read.csv("topic_model/data/intermediate/WHA69to76_roberta_classify_output_id_nutrition.csv")
-d_tob <- read.csv("topic_model/data/intermediate/WHA69to76_roberta_classify_output_id_tobaccoalcohol.csv")
-d_non <- read.csv("topic_model/data/intermediate/WHA69to76_roberta_classify_output_id_noncommunicable.csv")
+d_inf <- read.csv("data/interim/WHA69to76_roberta_classify_output_id_infectious.csv")
+d_med <- read.csv("data/interim/WHA69to76_roberta_classify_output_id_medaccess.csv")
+d_uni <- read.csv("data/interim/WHA69to76_roberta_classify_output_id_universal.csv")
+d_int <- read.csv("data/interim/WHA69to76_roberta_classify_output_id_intellectual.csv")
+d_nut <- read.csv("data/interim/WHA69to76_roberta_classify_output_id_nutrition.csv")
+d_tob <- read.csv("data/interim/WHA69to76_roberta_classify_output_id_tobaccoalcohol.csv")
+d_non <- read.csv("data/interim/WHA69to76_roberta_classify_output_id_noncommunicable.csv")
 
 d_inf <- subset(d_inf, select = c("num","source","id_num","source_num","year","representative_from","text","id_infectious"))
 d_med <- subset(d_med, select = c("num","id_medaccess"))
@@ -95,11 +95,11 @@ colnames(d_class)[9:15]<-c("id_infectious","id_medaccess","id_universal","id_int
 #### COMBINE WITH TRAINING DATA ----------------------------------------
 # Human labeled sample used to fine-tune RoBERTa models
 
-d_train <- read.csv("text_prep/data/gen/WHA69to76_topic_manual.csv")
+d_train <- read.csv("data/processed/WHA69to76_topic_manual.csv")
 d_train <- subset(d_train, id_manual==1, select = c("num","source","id_num","source_num","year",
                                           "representative_from","text","id_manual",
                                           "id_infectious","id_medaccess","id_universal",
-                                          "id_intellectual","id_nutrition", 
+                                          "id_intellectual","id_nutrition",
                                           "id_tobaccoalcohol", "id_noncommunicable"))
 
 d_train$inf_score <- NA
@@ -119,8 +119,8 @@ d_all <- d_all[order(d_all$num),]
 
 View(d_all)
 
-# Save 
-write.csv(d_all, "topic_model/data/gen/WHA69to76_roberta_topic_DONE.csv", row.names = F)
+# Save
+write.csv(d_all, "data/processed/WHA69to76_roberta_topic_DONE.csv", row.names = F)
 
 # tidy up
 rm(d, d_class, d_train, d_inf, d_int, d_med, d_uni, d_non, d_nut, d_tob, inf, intel, med, uni, non, nut, tob)
