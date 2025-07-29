@@ -19794,7 +19794,7 @@ packages:
 - pypi: ./
   name: who
   version: 0.1.0
-  sha256: 29f3d5d22a233973e0777383570eb19b9667ce93475a42e5167d3e9378e0ed28
+  sha256: c53dcfde76dc973b9539b8b24c62190dd63a348ad1c2fb7057096a7e856bc6e7
   requires_dist:
   - pymupdf>=1.26.3,<2
   requires_python: '>=3.11'
