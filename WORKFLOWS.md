@@ -143,7 +143,7 @@ pixi run -e gpu python -m datalab.who.llama configs/llama/2025-06-13_llama32.tom
 graph TD;
 
 subgraph "Labelled Data"
-    WHA69to76_manual@{shape: bow-rect, label: "text_prep/data/gen/WHA69to76_topic_manual.csv"};
+    WHA69to76_manual@{shape: bow-rect, label: "data/interim/WHA69to76_topic_manual.csv"};
 end
 
 subgraph "Preprocessing"
@@ -191,7 +191,7 @@ CUDA-compatible GPU.
 graph LR;
 
 subgraph "Inputs"
-    WHA69to76@{shape: bow-rect, label: "WHA_minutes/classify_output/WHA69to76_topic_DONE3.csv"};
+    WHA69to76@{shape: bow-rect, label: "data/interim/WHA69to76_roberta_topic_DONE.csv"};
     config@{shape: bow-rect, label: "config.yml"};
     roberta_models@{shape: fr-rect, label: "topic_model/models/roberta_*/"};
 end
