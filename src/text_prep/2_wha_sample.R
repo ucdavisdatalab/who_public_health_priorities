@@ -1,5 +1,4 @@
 ## INDUSTRY STANDARDS
-## Author: Lauren Peritz
 ## Update: 2025 July 14
 ## Sequence: Run after executing 1_wha_extract.py
 ## Purpose: Prepare sample of WHA meeting minutes for hand labeling
@@ -44,20 +43,20 @@ cleanup_wha <- function(filename){
 }
 
 
-# RUN FOR EACH WHA MEETING - commented out to not overwrite hand labeled data.
+# RUN FOR EACH WHA MEETING 
 
-#cleanup_wha("A69.csv")
-#cleanup_wha("A70.csv")
-#cleanup_wha("A71.csv")
-#cleanup_wha("A72.csv")
-#cleanup_wha("A73.csv")
-#cleanup_wha("A74.csv")
-#cleanup_wha("A75.csv")
-#cleanup_wha("A76.csv")
+cleanup_wha("A69.csv")
+cleanup_wha("A70.csv")
+cleanup_wha("A71.csv")
+cleanup_wha("A72.csv")
+cleanup_wha("A73.csv")
+cleanup_wha("A74.csv")
+cleanup_wha("A75.csv")
+cleanup_wha("A76.csv")
 
 #### RESEARCHER LABELING TASK -----------------------------
 
-# Researcher goes to directory "text_prep/src_files" to locate csv files with sampled text.
+# Researcher goes to directory to locate csv files with sampled text.
 # Researcher labels the topics of text excerpts where "id_manual = 1" for desired topics.
 # The researcher saves this work for subsequent analysis.
 
