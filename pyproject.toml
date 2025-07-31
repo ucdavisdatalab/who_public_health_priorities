@@ -3,11 +3,7 @@ name = "who"
 version = "0.1.0"
 description = "Code and technical documentation for the paper 'Uncovering Public Health Priorities at the World Health Organization'"
 authors = [
-  { name = "Lauren Peritz", email = "lperitz@ucdavis.edu" },
-  { name = "Katheryn Russ", email = "knruss@ucdavis.edu" },
-  { name = "Carl Stahmer", email = "cstahmer@ucdavis.edu" },
-  { name = "Xiao Hui Tai", email = "xtai@ucdavis.edu" },
-  { name = "Nick Ulle", email = "naulle@ucdavis.edu" },
+  { name = "ANONYMOUS", email = "anonymous" }
 ]
 requires-python = ">= 3.11"
 dependencies = ["pymupdf>=1.26.3,<2"]
