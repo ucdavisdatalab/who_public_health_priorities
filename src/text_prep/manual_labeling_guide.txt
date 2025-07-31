@@ -2,7 +2,7 @@ MANUAL LABELING GUIDE
 
 APPLY TO:
 
-text_prep/data/intermediate/*_topic_manual.csv
+data/intermediate/*_topic_manual.csv
 
 
 INSTRUCTIONS:
