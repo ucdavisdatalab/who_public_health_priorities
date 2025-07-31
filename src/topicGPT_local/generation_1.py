@@ -93,7 +93,7 @@ def generate_topics(
     """
     responses = []
     running_dups = 0
-    topic_format = regex.compile(r"^\[(\d+)\] ([\w\s/',()\-]+):(.+)") # XHT: modified this to allow ',()- in topics
+    topic_format = regex.compile(r"^\[(\d+)\] ([\w\s/',()\-]+):(.+)") # modified this to allow ',()- in topics
 
     for i, doc in enumerate(tqdm(docs)):
         prompt = prompt_formatting(
@@ -170,7 +170,7 @@ def generate_topic_lvl1(
     - topics_root (TopicTree): Root node of the topic tree
     """
     api_client = APIClient(api=api, model=model)
-    max_tokens, temperature, top_p = 300, 0, 0 # XHT: changed these parameters (original version had 1000, 0.0, 1.0)
+    max_tokens, temperature, top_p = 300, 0, 0 # changed these parameters (original version had 1000, 0.0, 1.0)
 
     if verbose:
         print("-------------------")

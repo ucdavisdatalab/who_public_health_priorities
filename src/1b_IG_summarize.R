@@ -1,6 +1,6 @@
 ### this script downloads interpretability results from google drive and prints lists for Fig 4
 # alternatively, intermediate data sets have been saved in ../data/processed/IG_summary_XXX.csv,
-# where XXX is the topic. skip to section "Fig 4 only" to produce figure 4 using these processed
+# where XXX is the topic. skip to section "Fig 4 only" to produce figures 3, 4 using these processed
 # data. 
 
 rm(list = ls()); gc()
@@ -8,7 +8,7 @@ library(dplyr); library(ggplot2)
 
 # download files from google drive 
 googleDrivePath <- "WHA_minutes/classify_output/roberta/5-5-25interpretability/"
-localPath <- "/home/xtai/IndustryStandards/outputs/GEEexports/5-5-25roberta/"
+localPath <- "./IndustryStandards/outputs/GEEexports/5-5-25roberta/"
 
 topicList <- c("infectious", "medaccess", "universal", "intellectual", "nutrition", "tobaccoalcohol", "noncommunicable")
 
@@ -83,7 +83,7 @@ for (topic in topicList) {
 }
 
 ################################## Fig 4 only ##################################
-# only run this code to use intermediate data sets to produce fig 4 directly  
+# only run this code to use intermediate data sets to produce figs 3 and 4 directly  
 # NOTE: intermediate data sets are produced using the same for loop above (line 31),
 # but uncommenting write.csv line (line 57), and commenting out the remaining lines
 # in the loop (lines 58-82)

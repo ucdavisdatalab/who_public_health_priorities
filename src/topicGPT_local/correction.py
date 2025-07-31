@@ -28,8 +28,8 @@ def topic_parser(root_topics, df, verbose=False):
     """
     error, hallucinated = [], []
     valid_topics = set(root_topics.get_root_descendants_name())
-    topic_pattern = re.compile(r"\[\d\] [\w\s\-'\&,()/]+") # XHT: allow ampersand and add the usual ([\w\s/',()-]+) --- note only checks the topic name 
-    strip_pattern = re.compile(r"^[^a-zA-Z]+|[^a-zA-Z)]+$") # XHT: change so it does not strip () -- previously r"^[^a-zA-Z()]+|[^a-zA-Z)]+$"
+    topic_pattern = re.compile(r"\[\d\] [\w\s\-'\&,()/]+") # allow ampersand and add the usual ([\w\s/',()-]+) --- note only checks the topic name 
+    strip_pattern = re.compile(r"^[^a-zA-Z]+|[^a-zA-Z)]+$") # change so it does not strip () -- previously r"^[^a-zA-Z()]+|[^a-zA-Z)]+$"
 
     for i, response in enumerate(df.responses.tolist()):
         extracted_topics = [
@@ -198,7 +198,7 @@ def correct_topics(
     - verbose: Print verbose output
     """
     api_client = APIClient(api=api, model=model)
-    max_tokens, temperature, top_p = 1000, 0.0, 0.0 # XHT: change from 0.6, 0.9
+    max_tokens, temperature, top_p = 1000, 0.0, 0.0 # change from 0.6, 0.9
     context_len = (
         128000
         if model not in ["gpt-3.5-turbo", "gpt-4"]

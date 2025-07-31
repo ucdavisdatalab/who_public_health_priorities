@@ -7,7 +7,7 @@ library(stringr)
 # WHA 69 to 76 - topics from combination of human label (20%) and RoBERTa model
 
 # d1 <- read.csv("./data/WHA69to76_topic_DONE3.csv")
-df <- read.csv("/Users/xtai/Library/CloudStorage/Box-Box/IndustryStandards/wha_topics_peritz/output/WHA69to76_topic_DONE3.csv") # row number should start from 10837
+df <- read.csv("data/interim/WHA69to76_roberta_topic_DONE.csv") # row number should start from 10837
 
 df$year <- as.numeric(df$year)
 

@@ -191,7 +191,7 @@ CUDA-compatible GPU.
 graph LR;
 
 subgraph "Inputs"
-    WHA69to76@{shape: bow-rect, label: "WHA_minutes/classify_output/WHA69to76_topic_DONE3.csv"};
+    WHA69to76@{shape: bow-rect, label: "data/interim/WHA69to76_roberta_topic_DONE.csv"};
     config@{shape: bow-rect, label: "config.yml"};
     roberta_models@{shape: fr-rect, label: "topic_model/models/roberta_*/"};
 end
@@ -249,7 +249,7 @@ subgraph "Figure 6"
     WHA69to76 --> 4a_robertaEmbeddings;
     roberta_models --> 4a_robertaEmbeddings --> embeddings_csvs;
 
-    infectious_embeddings@{shape: bow-rect, label: "wha_topics_peritz/analysis/summaries/id_infectious_embeddings_fig6.csv"};
+    infectious_embeddings@{shape: bow-rect, label: "id_infectious_embeddings_fig6.csv"};
 
     4b_fig6@{label: "4b_fig6.R"};
     embeddings_csvs --> 4b_fig6 --> infectious_embeddings;
