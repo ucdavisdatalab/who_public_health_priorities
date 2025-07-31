@@ -8,7 +8,7 @@ Original file is located at
 
 **Project:** WHA Priorities
 
-**Author:** Peritz
+**Author:** ANONYMOUS
 
 **Purpose:** Extract Country Representative Statements from World Health Assembly meeting minutes, 69 to 76
 

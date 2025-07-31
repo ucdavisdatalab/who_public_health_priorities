@@ -1,5 +1,4 @@
 ## INDUSTRY STANDARDS
-## Author: Lauren Peritz
 ## Update: 2025 July 14
 ## Sequence: Run after executing:
                     # 1_wha_extract.py, 
@@ -7,7 +6,7 @@
                     # performing human-labeling of training sample
 ## Purpose: clean up and combine data for LLM
 
-setwd("~/Documents/IndustryStandards/LP_git")
+setwd("~/Documents/IndustryStandards/LP_git") # set your wd here
 set.seed(1234)
 library(tidyverse)
 
@@ -15,14 +14,14 @@ library(tidyverse)
 #### 3. CLEAN UP HUMAN-LABELED DATA AND COMBINE FOR LLM --------------
 
 # load wha meeting minutes
-A69 <- read.csv("text_prep/data/intermediate/A69_topic_manual.csv")
-A70 <- read.csv("text_prep/data/intermediate/A70_topic_manual.csv")
-A71 <- read.csv("text_prep/data/intermediate/A71_topic_manual.csv")
-A72 <- read.csv("text_prep/data/intermediate/A72_topic_manual.csv")
-A73 <- read.csv("text_prep/data/intermediate/A73_topic_manual.csv")
-A74 <- read.csv("text_prep/data/intermediate/A74_topic_manual.csv")
-A75 <- read.csv("text_prep/data/intermediate/A75_topic_manual.csv")
-A76 <- read.csv("text_prep/data/intermediate/A76_topic_manual.csv")
+A69 <- read.csv("data/interim/A69_topic_manual.csv")
+A70 <- read.csv("data/interim/A70_topic_manual.csv")
+A71 <- read.csv("data/interim/A71_topic_manual.csv")
+A72 <- read.csv("data/interim/A72_topic_manual.csv")
+A73 <- read.csv("data/interim/A73_topic_manual.csv")
+A74 <- read.csv("data/interim/A74_topic_manual.csv")
+A75 <- read.csv("data/interim/A75_topic_manual.csv")
+A76 <- read.csv("data/interim/A76_topic_manual.csv")
 
 # Add meeting years
 A69$year = 2016
@@ -93,5 +92,5 @@ head(d)
 
 
 ## save full file
-write.csv(d, "text_prep/data/gen/WHA69to76_topic_manual.csv", row.names = F, na="")
+write.csv(d, "data/interim/WHA69to76_topic_manual.csv", row.names = F, na="")
 
