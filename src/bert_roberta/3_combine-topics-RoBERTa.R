@@ -1,5 +1,4 @@
 ## INDUSTRY STANDARDS
-## Author: Lauren Peritz
 ## Update: 2025 July 14
 ## Sequence: Run after executing 1_wha_roberta_finetune.py for every topic
 ## Purpose: Combine topic classification results from RoBERTa models
