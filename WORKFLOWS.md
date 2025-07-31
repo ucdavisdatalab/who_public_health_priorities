@@ -39,10 +39,10 @@ Use the default Pixi environment (e.g., `pixi run ...`) to run this workflow.
 graph TD;
 
 raw_pdfs@{shape: bow-rect, label: "text_prep/data/raw/*.pdf"};
-raw_txts@{shape: bow-rect, label: "text_prep/data/intermediate/*.txt"};
-raw_csvs@{shape: bow-rect, label: "text_prep/data/intermediate/*.csv"};
-manual_csvs_blank@{shape: bow-rect, label: "text_prep/data/intermediate/*_topic_manual.csv"};
-manual_csvs@{shape: bow-rect, label: "text_prep/data/intermediate/*_topic_manual.csv"};
+raw_txts@{shape: bow-rect, label: "text_prep/data/interim/*.txt"};
+raw_csvs@{shape: bow-rect, label: "text_prep/data/interim/*.csv"};
+manual_csvs_blank@{shape: bow-rect, label: "text_prep/data/interim/*_topic_manual.csv"};
+manual_csvs@{shape: bow-rect, label: "text_prep/data/interim/*_topic_manual.csv"};
 WHA69to76_manual@{shape: bow-rect, label: "text_prep/data/gen/WHA69to76_topic_manual.csv"};
 
 x1_wha_extract@{label: "1_wha_extract.py"};
@@ -86,7 +86,7 @@ end
 
 subgraph "RoBERTa Classifier"
     roberta_models@{shape: fr-rect, label: "topic_model/models/roberta_*/"};
-    roberta_preds@{shape: bow-rect, label: "topic_model/data/intermediate/WHA69to76_roberta_classify_output_*.csv"};
+    roberta_preds@{shape: bow-rect, label: "topic_model/data/interim/WHA69to76_roberta_classify_output_*.csv"};
     WHA69to76_roberta@{shape: bow-rect, label: "topic_model/data/gen/WHA69to76_roberta_topic_DONE.csv"};
 
     1_wha_roberta_finetune@{label: "1_wha_roberta_finetune.py"};
@@ -100,7 +100,7 @@ end
 
 subgraph "BERT Classifier"
     bert_models@{shape: fr-rect, label: "topic_model/models/bert_*/"};
-    bert_preds@{shape: bow-rect, label: "topic_model/data/intermediate/WHA69to76_bert_classify_output_*.csv"};
+    bert_preds@{shape: bow-rect, label: "topic_model/data/interim/WHA69to76_bert_classify_output_*.csv"};
     WHA69to76_bert@{shape: bow-rect, label: "topic_model/data/gen/WHA69to76_bert_topic_DONE.csv"};
 
     2_wha_bert_finetune@{label: "2_wha_bert_finetune.py"};
