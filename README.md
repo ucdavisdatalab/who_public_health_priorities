@@ -10,19 +10,8 @@ Abstract:
 Delegates from national governments around the globe come together each year in the World Health Assembly (WHA), the decision-making body of the World Health Organization, to set a global agenda on public health priorities and coordinate responses to crises. Meeting outcomes shape health policy across both industrialized and developing countries. However, with thousands of statements made by hundreds of delegates across a wide range of topics, systematic collection and analysis of WHA deliberations has remained a challenge for researchers in social science and public health. We address this gap using a language modeling approach. We compile and classify delegate statements across seven major public health topics using fine-tuned Bidirectional Encoder Representations from Transformers (BERT) models, demonstrating superior results over traditional word frequency-based classifiers and a chat-based large language model. Our BERT classifiers achieve F1 scores ranging from 84\% to 98\%. We apply the best-performing models to thousands of WHA statements, producing a rich dataset that captures how countries articulate their public health priorities over time. By making these deliberations computationally accessible, our research opens new pathways for AI to support transparency in global health governance.
 
 
-<!-- TODO: Get Kadee's GitHub username. Add ORCID iDs? -->
 Authors:
-* [Lauren Peritz][lauren]
-* Katheryn Russ
-* [Carl Stahmer][carl]
-* [Xiao Hui Tai][xiao-hui]
-* [Nick Ulle][nick]
-
-[lauren]: https://github.com/lperitz
-[kadee]: #
-[carl]: https://github.com/cstahmer
-[xiao-hui]: https://github.com/xhtai
-[nick]: https://github.com/nick-ulle
+* [ANONYMOUS][anonymous]
 
 
 ## Installation
