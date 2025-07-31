@@ -6,7 +6,7 @@
                     # performing human-labeling of training sample
 ## Purpose: clean up and combine data for LLM
 
-setwd("~/Documents/IndustryStandards/LP_git") # set your wd here
+setwd("~/Documents..") # set your wd here
 set.seed(1234)
 library(tidyverse)
 

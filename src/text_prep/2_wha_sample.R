@@ -4,7 +4,7 @@
 ## Purpose: Prepare sample of WHA meeting minutes for hand labeling 
 
 
-setwd("~/Documents/IndustryStandards/LP_git") # set your WD here
+setwd("~/Documents..") # set your WD here
 
 set.seed(1234)
 library(tidyverse)
