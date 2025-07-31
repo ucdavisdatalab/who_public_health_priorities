@@ -1,5 +1,4 @@
 ## INDUSTRY STANDARDS
-## Author: Lauren Peritz
 ## Update: 2025 July 14
 ## Sequence: Run after executing:
                     # 1_wha_extract.py,
