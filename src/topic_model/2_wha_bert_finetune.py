@@ -8,7 +8,7 @@ Original file is located at
 
 # BERT LLM with WHA topics
 
-**Author:** Lauren Peritz
+**Author:** ANONYMOUS
 
 **Update:** 2025-07-16
 

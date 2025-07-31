@@ -1,5 +1,4 @@
 ## INDUSTRY STANDARDS
-## Author: Lauren Peritz
 ## Update: 2025 July 14
 ## Sequence: Run after executing 2_wha_bert_finetune.py for every topic
 ## Purpose: Combine topic classification results from BERT models 
@@ -8,19 +7,19 @@
 rm(list=ls(all=T))
 
 # Set your directory here
-setwd("/Users/lperitz/Documents/IndustryStandards/LP_git")
+setwd("/Users..")  # anonymous
 
 
 ## LOAD CLASSIFICATION DATA ------------------------------
 # These are the topic classification results from RoBERTa models
 
-d_inf <- read.csv("topic_model/data/intermediate/WHA69to76_bert_classify_output_id_infectious.csv")
-d_med <- read.csv("topic_model/data/intermediate/WHA69to76_bert_classify_output_id_medaccess.csv")
-d_uni <- read.csv("topic_model/data/intermediate/WHA69to76_bert_classify_output_id_universal.csv")
-d_int <- read.csv("topic_model/data/intermediate/WHA69to76_bert_classify_output_id_intellectual.csv")
-d_nut <- read.csv("topic_model/data/intermediate/WHA69to76_bert_classify_output_id_nutrition.csv")
-d_tob <- read.csv("topic_model/data/intermediate/WHA69to76_bert_classify_output_id_tobaccoalcohol.csv")
-d_non <- read.csv("topic_model/data/intermediate/WHA69to76_roberta_classify_output_id_noncommunicable.csv")
+d_inf <- read.csv("data/interim/WHA69to76_bert_classify_output_id_infectious.csv")
+d_med <- read.csv("data/interim/WHA69to76_bert_classify_output_id_medaccess.csv")
+d_uni <- read.csv("data/interim/WHA69to76_bert_classify_output_id_universal.csv")
+d_int <- read.csv("data/interim/WHA69to76_bert_classify_output_id_intellectual.csv")
+d_nut <- read.csv("data/interim/WHA69to76_bert_classify_output_id_nutrition.csv")
+d_tob <- read.csv("data/interim/WHA69to76_bert_classify_output_id_tobaccoalcohol.csv")
+d_non <- read.csv("data/interim/WHA69to76_roberta_classify_output_id_noncommunicable.csv")
 
 d_inf <- subset(d_inf, select = c("num","source","id_num","source_num","year","representative_from","text","id_infectious"))
 d_med <- subset(d_med, select = c("num","id_medaccess"))
@@ -120,7 +119,7 @@ d_all <- d_all[order(d_all$num),]
 View(d_all)
 
 # Save 
-write.csv(d_all, "topic_model/data/gen/WHA69to76_bert_topic_DONE.csv", row.names = F)
+write.csv(d_all, "data/interim/WHA69to76_bert_topic_DONE.csv", row.names = F)
 
 # tidy up
 rm(d, d_class, d_train, d_inf, d_int, d_med, d_uni, d_non, d_nut, d_tob, inf, intel, med, uni, non, nut, tob)
