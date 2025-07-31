@@ -5,7 +5,7 @@ rm(list = ls()); gc()
 library(dplyr); library(ggplot2)
 topicAssignments <- read.csv("../data/processed/assignment_corrected.csv")
 
-whaTC <- read.csv("/Users/xtai/Library/CloudStorage/Box-Box/IndustryStandards/wha_topics_peritz/output/WHA69to76_topic_DONE3.csv") # row number should start from 10837
+whaTC <- read.csv("data/interim/WHA69to76_roberta_topic_DONE.csv") # row number should start from 10837
 whaTC$row_number <- 10837:(10837 + nrow(whaTC) - 1)
 
 topicAssignments <- topicAssignments %>%

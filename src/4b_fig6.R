@@ -2,12 +2,13 @@
 ## Fig 6
 # run this code after generating embeddings in 4a_robertaEmbeddings.ipynb (id_infectious_embeddings.csv is the file that is needed)
 # to get the subset of data needed for this figure, run the following. The data required for Fig 6 are saved in ___.
-# embeddings <- read.csv("/Users/xtai/Library/CloudStorage/Box-Box/IndustryStandards/wha_topics_peritz/analysis/summaries/id_infectious_embeddings.csv") %>%
+# embeddings <- read.csv("id_infectious_embeddings.csv") %>%
 #   filter(year >= 2016)
+# then save as id_infectious_embeddings_fig6.csv
 # 2874 rows 
 
 rm(list = ls()); gc()
-embeddings <- read.csv("/Users/xtai/Library/CloudStorage/Box-Box/IndustryStandards/wha_topics_peritz/analysis/summaries/id_infectious_embeddings_fig6.csv")
+embeddings <- read.csv("id_infectious_embeddings_fig6.csv")
 
 library(uwot)
 set.seed(10)

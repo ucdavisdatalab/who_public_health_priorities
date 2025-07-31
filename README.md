@@ -87,8 +87,9 @@ You can run the file...
 
 Code for figures:  
 * Fig 2: `/src/2_descriptive.R`  
-* Fig 4: `/src/1b_IG_summarize.R`  
-* Fig 5 and 6: `/src/3b_subtopicsPlot.R`
+* Fig 3, 4: `/src/1b_IG_summarize.R`  
+* Fig 5: `/src/3b_subtopicsPlot.R`
+* Fig 6: `/src/4b_fig6.R`
 
 ([back to top][top])
 

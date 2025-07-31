@@ -249,7 +249,7 @@ subgraph "Figure 6"
     WHA69to76 --> 4a_robertaEmbeddings;
     roberta_models --> 4a_robertaEmbeddings --> embeddings_csvs;
 
-    infectious_embeddings@{shape: bow-rect, label: "wha_topics_peritz/analysis/summaries/id_infectious_embeddings_fig6.csv"};
+    infectious_embeddings@{shape: bow-rect, label: "id_infectious_embeddings_fig6.csv"};
 
     4b_fig6@{label: "4b_fig6.R"};
     embeddings_csvs --> 4b_fig6 --> infectious_embeddings;
