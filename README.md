@@ -19,7 +19,7 @@ Authors:
 ### Data
 
 <!-- TODO: -->
-The data sets are available separately at...
+The data sets are available separately at https://datadryad.org/ [anonymous]
 
 
 ### Software Dependencies
@@ -101,14 +101,13 @@ The directory structure for the project is:
 
 ```
 data/           Data sets
-├── interim/    Intermediate, disposable data sets
+├── interim/    Intermediate data sets
 ├── processed/  Final data sets ready for analysis
 └── raw/        Original, immutable data sets
 docs/           Supporting documents
 models/         Trained and serialized models
 notebooks/      Notebooks (`.ipynb`, `.Rmd`, ...)
-R/              R source code
-src/            Python source code
+src/            source code in Python and R
 .gitattributes  Paths Git should give special treatment
 .gitignore      Paths Git should ignore
 LICENSE         License for the project
