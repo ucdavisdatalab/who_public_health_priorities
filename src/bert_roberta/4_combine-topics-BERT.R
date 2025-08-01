@@ -13,13 +13,13 @@ setwd("~/who_public_health_priorities/")
 ## LOAD CLASSIFICATION DATA ------------------------------
 # These are the topic classification results from RoBERTa models
 
-d_inf <- read.csv("data/interim/WHA69to76_bert_classify_output_id_infectious.csv")
-d_med <- read.csv("data/interim/WHA69to76_bert_classify_output_id_medaccess.csv")
-d_uni <- read.csv("data/interim/WHA69to76_bert_classify_output_id_universal.csv")
-d_int <- read.csv("data/interim/WHA69to76_bert_classify_output_id_intellectual.csv")
-d_nut <- read.csv("data/interim/WHA69to76_bert_classify_output_id_nutrition.csv")
-d_tob <- read.csv("data/interim/WHA69to76_bert_classify_output_id_tobaccoalcohol.csv")
-d_non <- read.csv("data/interim/WHA69to76_roberta_classify_output_id_noncommunicable.csv")
+d_inf <- read.csv("data/interim/bert/WHA69to76_bert_classify_output_id_infectious.csv")
+d_med <- read.csv("data/interim/bert/WHA69to76_bert_classify_output_id_medaccess.csv")
+d_uni <- read.csv("data/interim/bert/WHA69to76_bert_classify_output_id_universal.csv")
+d_int <- read.csv("data/interim/bert/WHA69to76_bert_classify_output_id_intellectual.csv")
+d_nut <- read.csv("data/interim/bert/WHA69to76_bert_classify_output_id_nutrition.csv")
+d_tob <- read.csv("data/interim/bert/WHA69to76_bert_classify_output_id_tobaccoalcohol.csv")
+d_non <- read.csv("data/interim/bert/WHA69to76_bert_classify_output_id_noncommunicable.csv")
 
 d_inf <- subset(d_inf, select = c("num","source","id_num","source_num","year","representative_from","text","id_infectious"))
 d_med <- subset(d_med, select = c("num","id_medaccess"))
