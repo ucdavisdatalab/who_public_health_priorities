@@ -12,7 +12,7 @@ library(tidyverse)
 
 #### WHA meeting minutes dataframe cleanup function -------------------------------
 cleanup_wha <- function(filename){
-  d <- read.csv(paste("data/interim/text_prep/", filename, sep = ""), header = TRUE,fileEncoding = "UTF-8")[,1:7]
+  d <- read.csv(paste("data/interim/text_prep/", filename, sep = ""), header = TRUE,fileEncoding = "UTF-8")
   f <- substr(as.character(filename), 1, 3)
 
   # trim file
