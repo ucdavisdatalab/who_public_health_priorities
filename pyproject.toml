@@ -17,7 +17,6 @@ platforms = ["linux-64", "osx-64", "osx-arm64", "win-64"]
 
 [dependency-groups]
 # pip dependency for `topicgpt` feature.
-topicgpt = ["topicgpt-python @ git+https://github.com/nick-ulle/topicGPT.git"]
 
 
 # Environments
@@ -70,6 +69,12 @@ platforms = ["linux-64"]
 [tool.pixi.feature.topicgpt.dependencies]
 python = ">=3.12.11,<3.13"
 numpy = "<2"
+transformers = "<4.54.0"
+regex = ">=2024.11.6,<2025.0"
+pytz = ">=2024.2,<2025.0"
+
+[tool.pixi.feature.topicgpt.pypi-dependencies]
+topicgpt-python = { path = "./topicGPT/", editable = true }
 
 
 # Tasks
