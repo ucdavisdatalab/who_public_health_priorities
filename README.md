@@ -1,14 +1,39 @@
-# Uncovering Public Health Priorities at the World Health Organization
+# Uncovering Shifts in Public Health Priorities at the World Health Organization during the COVID-19 Pandemic
 
 [top]: #uncovering-public-health-priorities-at-the-world-health-organization
 
 <!-- TODO: Eventually, add DOI -->
 This repository contains code and technical documentation for the paper
-_Uncovering Public Health Priorities at the World Health Organization_.
+_Uncovering Shifts in Public Health Priorities at the World Health Organization
+during the COVID-19 Pandemic_.
+
 Abstract:
 
-Delegates from national governments around the globe come together each year in the World Health Assembly (WHA), the decision-making body of the World Health Organization, to set a global agenda on public health priorities and coordinate responses to crises. Meeting outcomes shape health policy across both industrialized and developing countries. However, with thousands of statements made by hundreds of delegates across a wide range of topics, systematic collection and analysis of WHA deliberations has remained a challenge for researchers in social science and public health. We address this gap using a language modeling approach. We compile and classify delegate statements across seven major public health topics using fine-tuned Bidirectional Encoder Representations from Transformers (BERT) models, demonstrating superior results over traditional word frequency-based classifiers and a chat-based large language model. Our BERT classifiers achieve F1 scores ranging from 84\% to 98\%. We apply the best-performing models to thousands of WHA statements, producing a rich dataset that captures how countries articulate their public health priorities over time. By making these deliberations computationally accessible, our research opens new pathways for AI to support transparency in global health governance.
-
+With thousands of diplomatic statements on diverse topics, the systematic
+analysis of WHA meetings has remained a challenge, leaving researchers without
+a clear historical record of country positions on public health issues. We
+analyze the deliberations of World Health Assembly proceedings from 2016-2023.
+We use natural language processing to quantify the emphasis on seven different
+key topic areas and show the usefulness of these classifications in
+understanding governance by analyzing one of the most prominent, infectious
+disease. Trained BERT-based models perform with precision compared to more
+computationally-intensive chat-based models in our setting, and allow greater
+interpretability by allowing identification of exactly which words and phrases
+it uses to determine the topic areas of passages from WHA meeting summaries.
+The results uncover a growing emphasis on _universal access to healthcare_
+(especially through primary care) over the period. During the pandemic itself,
+we document the shift in debate toward concerns around whether intellectual
+property rights should be fully applied during a public health emergency and
+the degree to which existing flexibilities within the World Trade Organization
+Agreement on Trade-Related Aspects of Intellectual Property Rights are
+sufficient. Finally, they reveal a shift in weighting and framing of
+discussions of country priorities away from individual diseases toward general
+resiliency of _health systems_ in the wake of the pandemic. Overall, the
+results provide a warning (1) that eradication of specific diseases risks being
+undercut by other priorities amid these political shifts in emphasis and (2) of
+increased future tensions, as participants’ language around universal
+healthcare diverges much more than their discussions when centered on a
+specific disease such as poliovirus.
 
 Authors:
 * [Anonymous]
