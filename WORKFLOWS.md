@@ -1,7 +1,7 @@
 # Workflows
 
 ```
-notebooks/             Notebooks for random forest & Lllama classifiers.
+notebooks/             Notebooks for LLM & random forest classifiers.
 src/
 ├── bert_roberta/      Code to classify WHA documents by category.
 ├── datalab/
@@ -120,24 +120,24 @@ end
 </details>
 
 
-## Random Forest & Llama Classifiers
+## LLM & Random Forest Classifiers
 
 We use this workflow to classify the prepared documents into our predefined
 categories with:
 
-1. TF-IDF embeddings as features in a random forest
-2. By prompting Llama 3.2
+1. A large language model (such as Llama 3.2)
+2. TF-IDF embeddings as features in a random forest
 
 Use the `cpu` or `gpu` Pixi environment (e.g., `pixi run -e cpu ...`) to run
 this workflow, depending on whether or not your computer has a CUDA-compatible
-GPU. Running the Llama (but not random forest) part of this workflow with a GPU
+GPU. Running the LLM (but not random forest) part of this workflow with a GPU
 is substantially faster than without.
 
 Run the Python modules `datalab.who.*` in this workflow with `python -m`. For
 example:
 
 ```
-pixi run -e gpu python -m datalab.who.llama configs/llama/2025-06-13_llama32.toml
+pixi run -e gpu python -m datalab.who.llm configs/2025-06-13_llama32.toml
 ```
 
 <details>
@@ -157,15 +157,15 @@ subgraph "Preprocessing"
     WHA69to76_manual -->|Using datalab.who.io| preprocess --> wha_pre;
 end
 
-subgraph "Llama 3.2"
+subgraph "LLM"
     llama_config@{shape: doc, label: "configs/2025-06-13_llama32.toml"};
     llama_preds@{shape: bow-rect, label: "data/processed/llama32/*.csv"};
 
-    llama[datalab.who.llama];
+    llama[datalab.who.llm];
     wha_pre -.-> llama_config --> llama --> llama_preds;
 
     nb022@{shape: doc, label: "llama-results.ipynb"};
-    llama_preds -->|Using datalab.who.llama.collate| nb022;
+    llama_preds -->|Using datalab.who.llm.collate| nb022;
 end
 
 subgraph "Random Forest"

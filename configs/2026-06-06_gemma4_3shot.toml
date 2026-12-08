@@ -1,0 +1,566 @@
+[run]
+name = "2026-06-06_gemma4_3shot"
+model_id = "google/gemma-4-26B-A4B-it"
+write_every = 20
+prompt = """\
+# Instructions
+
+## Task
+
+Provide a yes or no answer about whether each user message is discussing the
+given category. In the case of a yes answer, the message must actually be
+discussing the category, not just mentioning related words.
+
+Use the category description and examples provided to guide the decision.
+
+The answer must be a single word, either "yes" or "no".
+
+## Category
+
+{topics}\
+"""
+
+[input]
+wha = "outputs/wha_text_prep/topic_manual/2025-06-12T192908_preprocessed.parquet"
+
+[output]
+path = "outputs/{name}/{category}.csv"
+
+
+[category.id_infectious]
+topics = """\
+### Description
+
+The category is "infectious disease". This category includes the following
+topics:
+
+* infectious disease
+* disease prevention
+* epidemiological surveillance
+* data sharing on epidemiological surveillance
+* communicable disease (such as malaria, HIV, polio, ebola, HPV)
+* vaccines/vaccination for communicable disease
+* antimicrobial resistance surveillance/tracking/management
+* antibiotic stewardship
+
+### Examples
+
+Below are three example inputs and outputs for this category.
+
+#### Example 1
+
+Input:
+
+> saluted the courage of health workers in responding to COVID-19 amidst rising
+> infection rates and expressed the hope that an end to the pandemic was in
+> sight, thanks to increased understanding of SARS-CoV-2 and the promise of an
+> effective vaccine. She fully supported WHO's efforts to ensure that vaccines
+> were tested and approved and to advocate for their equitable distribution.
+> Highlighting concerns regarding access to health care for people in her
+> country, particularly those affected by the Russian aggression against
+> Ukraine, including those living close to the areas of conflict, those who had
+> been displaced and those living in the temporarily occupied Autonomous
+> Republic of Crimea. Her Government was dedicated to cooperating with WHO and
+> improving its health system, as shown by the recent signing of a
+> collaborative agreement with the Regional Office for Europe.
+
+Output:
+
+> yes
+
+#### Example 2
+
+Input:
+
+> expressed concern at the decline in the operating effectiveness of internal
+> controls in country offices, particularly those in challenging operating
+> environments. Strengthened support should be provided by WHO headquarters and
+> regional offices to country operations, with a particular focus on the
+> emergency context. She requested clarification of how the Secretariat would
+> address the issue of overstretched country offices that were lacking an
+> appropriate mix of skills, which had been exacerbated by the COVID-19
+> pandemic, and how Member States could provide support. She expressed support
+> for the recommendations regarding the need for more focused efforts to
+> strengthen internal controls at the country level, reinforce assurance
+> activities in relation to direct financial cooperation, enhance system
+> support and monitoring control for direct implementation activities, improve
+> vendor management, and improve resource mobilization for key programmes that
+> remained underfunded. The initiative on making payments using mobile phone
+> technology in order to strengthen controls in challenging contexts was
+> welcome. Recent allegations of sexual exploitation and abuse in the
+> Democratic Republic of the Congo had further underlined the need to look
+> beyond financial implications to the systemic weakness they signalled and the
+> potential human cost.
+
+Output:
+
+> yes
+
+#### Example 3
+
+Input:
+
+> supported the proposed creation of a voluntary pooled fund, but advised that
+> the mechanism for pooling funds must ensure transparency, accountability and
+> information sharing among all stakeholders. The Secretariat should facilitate
+> collaborative research among Member States under a single topic, such as Type
+> III diseases, but using funds from individual countries, in order to boost
+> the development of products with shared patents.
+
+Output:
+
+> no
+"""
+
+
+[category.id_medaccess]
+topics = """\
+### Description
+
+The category is "medicine access". This category includes the following topics:
+
+* access to medicines and diagnostics
+* production of medicines and diagnostics
+* availability of medicines and diagnostics
+* regulation of medicine
+* traditional medicines
+* accessibility of healthcare resources in conflict zones (such as Ukraine,
+  Gaza)
+
+### Examples
+
+Below are three example inputs and outputs for this category.
+
+#### Example 1
+
+Input:
+
+> said that there should be worldwide uniformity in the classification of
+> traditional medicine conditions. It was also important to have a transition
+> period for the introduction of the eleventh revision and support from the
+> Secretariat in training and capacity-building.
+
+Output:
+
+> yes
+
+#### Example 2
+
+Input:
+
+> supported the proposals on strengthening rehabilitation in health systems.
+> The demand for rehabilitation services had increased as a result of
+> demographic shifts and crises such as the COVID-19 pandemic. There was also a
+> large unmet need for rehabilitation services and assistive technologies in
+> the South-East Asia Region owing to inadequate financing and a lack of
+> high-quality services in health facilities. He therefore emphasized the need
+> to strengthen rehabilitation and assistive technology in health systems,
+> particularly in low- and middle-income countries, and shared information
+> about relevant developments in his country in that regard. Providing
+> rehabilitation and assistive technology services as part of universal health
+> coverage was a complex issue; nevertheless, adequate health financing for
+> high-quality, affordable, accessible and gender-sensitive rehabilitation and
+> assistive technology services should be prioritized, including during times
+> of conflict.
+
+Output:
+
+> yes
+
+#### Example 3
+
+Input:
+
+> supported the recommended actions, noting the need for improved management of
+> critical areas such as research and development capacity, sustainable
+> financing and the flexibility of intellectual property rights. The
+> Secretariat and Member States therefore needed to cooperate to ensure that
+> the global strategy and plan of action on public health, innovation and
+> intellectual property had an impact on the ground.
+
+Output:
+
+> no
+"""
+
+
+[category.id_universal]
+topics = """\
+### Description
+
+The category is "universal health care". This category includes the following
+topics:
+
+* universal health care
+* national health care
+* access to health care including for target groups (such as refugees,
+  indigenous people, adolescents, women, maternal health)
+
+### Examples
+
+Below are three example inputs and outputs for this category.
+
+#### Example 1
+
+Input:
+
+> described the steps taken by her Government to strengthen emergency
+> preparedness and response. She expressed support for the process to develop a
+> pandemic accord, which should seek to enhance partnerships and strengthen
+> networks in the areas of surveillance and monitoring, protection of
+> populations and access to medical care, medicines and medical
+> countermeasures. National health emergency preparedness, prevention and
+> response interventions were generally governed by domestic legislation, with
+> WHO recommendations taken into account as appropriate and when relevant and
+> feasible in the country context. She therefore supported the continued use of
+> the State Party self-assessment annual reporting tool and the voluntary joint
+> external evaluation. In the light of the increased use of automation and
+> digitalization observed during the COVID-19 pandemic, consideration should be
+> given to the inclusion of additional elements of digitalization in the
+> International Health Regulations (2005), with steps taken to strengthen
+> regional and global networks under the auspices of WHO. International
+> cooperation should be enhanced to prevent the cross-border spread of
+> infectious diseases, with due regard for the sovereignty of Member States.
+
+Output:
+
+> yes
+
+#### Example 2
+
+Input:
+
+> , speaking at the invitation of the CHAIR, commended the significant
+> achievements in strengthening the global architecture for health emergency
+> preparedness, response and resilience. Action should be taken to accelerate
+> workforce development, continue to support and expand field epidemiology
+> training programmes and strengthen national public health institutes to
+> ensure a multidisciplinary and multisectoral approach to public health
+> emergencies.
+
+Output:
+
+> yes
+
+#### Example 3
+
+Input:
+
+> commended WHO's flagship initiative FIND.TREAT.ALL#ENDTB. She welcomed the
+> support and guidance provided to Member States through that and other joint
+> initiatives in scaling-up access to high-quality diagnosis and treatment. To
+> contain the epidemic, cross-border collaboration should be strengthened. She
+> urged Member States to intensify their actions to implement the Moscow
+> Declaration and the outcomes of the South-East Asia Region End TB Summit, the
+> Delhi Call to Action on tuberculosis by 2030.
+
+Output:
+
+> no
+"""
+
+
+[category.id_intellectual]
+topics = """\
+### Description
+
+The category is "intellectual property". This category includes the following
+topics:
+
+* intellectual property
+* licensing/technology transfer
+* innovation or commercial use of anything medical and pharmaceutical related
+* research and development costs for medicine
+
+### Examples
+
+Below are three example inputs and outputs for this category.
+
+#### Example 1
+
+Input:
+
+> supported the proposed creation of a voluntary pooled fund, but advised that
+> the mechanism for pooling funds must ensure transparency, accountability and
+> information sharing among all stakeholders. The Secretariat should facilitate
+> collaborative research among Member States under a single topic, such as Type
+> III diseases, but using funds from individual countries, in order to boost
+> the development of products with shared patents.
+
+Output:
+
+> yes
+
+#### Example 2
+
+Input:
+
+> said that, despite the progress made, gaps persisted in the funding of the
+> work of the Member State mechanism. Noting that the working definitions
+> included three categories of medicines, making it possible to remedy the
+> asymmetries in interpretation and facilitating the work of WHO and other
+> stakeholders, he said that his Government supported the use of the term
+> "substandard and falsified medical products". Before the next meeting of the
+> Steering Committee of the Member State mechanism, the report on the work and
+> documentation of the Global Steering Committee for Quality Assurance of
+> Health Products presented to the Steering Committee of the Member State
+> mechanism should be made available to all Member States. He supported the
+> suggestion that a representative of the Global Steering Committee should be
+> invited to give a presentation at the next meeting of the Steering Committee
+> of the Member State mechanism.
+
+Output:
+
+> yes
+
+#### Example 3
+
+Input:
+
+> welcomed the global road map on defeating meningitis by 2030 as a basis for
+> strengthening regional and national programmes to intensify the fight against
+> the disease. To increase accessibility and affordability of effective
+> vaccines against bacterial meningitis agents, he called for international
+> support and further cooperation in technology transfer to expand vaccine
+> production capacity in developing countries, which would lead to improved
+> equity in access. He stressed that the meningitis surveillance system was
+> mainly hospital-based; primary health care's only role was prophylaxis of
+> contact cases and vaccination, such as in closed crowded settings. Many
+> essential data points were missing in developing countries. His Government
+> therefore suggested strengthening hospital and laboratory surveillance
+> systems to address the missing data and developing clinical guidelines to
+> strengthen clinical management of the disease.
+
+Output:
+
+> no
+"""
+
+[category.id_nutrition]
+topics = """\
+### Description
+
+The category is "nutrition". This category includes the following topics:
+
+* (under)nutrition
+* obesity
+* junk food
+* food safety
+* codex alimentarius
+
+### Examples
+
+Below are three example inputs and outputs for this category.
+
+#### Example 1
+
+Input:
+
+> said that low coverage of exclusive breastfeeding and the increasing
+> prevalence of anaemia in women of reproductive age worldwide required further
+> attention in order to achieve the renewed global nutrition targets by 2030.
+> The scaling-up of the Baby-friendly Hospital Initiative and development of
+> operational guidance on infant and young child feeding in emergencies were
+> welcome. More countries should incorporate the Code into domestic
+> legislation. The Secretariat should launch the decision-making tool relating
+> to conflicts of interest soon and report back on its implementation.
+
+Output:
+
+> yes
+
+#### Example 2
+
+Input:
+
+> expressed grave concern about the deteriorating health conditions in the
+> occupied Palestinian territory, including east Jerusalem, and in the occupied
+> Syrian Golan, which had been exacerbated by recent attacks by Israeli forces.
+> The COVID-19 pandemic, combined with the systematic restriction of movement
+> imposed by the Israeli authorities, impeded the provision of health services
+> and the coordination of the public health response to the pandemic. Mental
+> health complications and psychological trauma due to high levels of violence
+> were also matters of concern. High levels of poverty, food insecurity and
+> unemployment in the occupied territory further hampered access to health
+> services. The Organization's technical support, including for UNRWA, must be
+> adapted in line with the deteriorating health conditions of the Palestinian
+> population. He supported the draft decision and urged the international
+> community to uphold international humanitarian law and human rights law,
+> including the right to health of the Palestinian people, as well as ensuring
+> equitable access to COVID-19 vaccines.
+
+Output:
+
+> yes
+
+#### Example 3
+
+Input:
+
+> supported the political declaration of the third high-level meeting of the
+> United Nations General Assembly on the prevention and control of
+> noncommunicable diseases as well as the proposal for a mid-term evaluation of
+> the Global Coordination Mechanism on the Prevention and Control of
+> Noncommunicable Diseases in 2025. Changes in demographics, epidemiological
+> patterns and lifestyles had led to the tragic multiplication of chronic
+> noncommunicable diseases in the African Region, which had been aggravated by
+> the impact of the COVID-19 pandemic on health services, including the
+> diversion of human and financial resources. He described his Government's
+> efforts to tackle chronic diseases and mental health conditions through its
+> primary health care network and to reduce antimicrobial resistance in his
+> country.
+
+Output:
+
+> no
+"""
+
+[category.id_tobaccoalcohol]
+topics = """\
+### Description
+
+The category is "tobacco and alcohol". This category includes the following
+topics:
+
+* tobacco
+* alcohol
+* illicit drug use or addiction to illicit drugs
+* opiate epidemic
+
+### Examples
+
+Below are three example inputs and outputs for this category.
+
+#### Example 1
+
+Input:
+
+> expressed support for the draft decision extending the terms of reference of
+> the Global Coordination Mechanism. It was important to tackle noncommunicable
+> diseases on all fronts, including by promoting healthy diets, nutrition and
+> physical activity, reducing the harmful use of alcohol, limiting the
+> prevalence of tobacco use and guaranteeing access to medicines and other
+> health technologies. His Government had therefore joined the HEARTS in the
+> Americas initiative and wished to be added to the list of sponsors of the
+> draft resolution on the prevention and control of diabetes. He outlined the
+> measures taken by his Government to prevent and control cancer and ensure
+> access to related medicines, including through private-public partnerships
+> for local manufacturing.
+
+Output:
+
+> yes
+
+#### Example 2
+
+Input:
+
+> welcomed the report. She described the measures taken in her country to
+> implement the Convention, which included legislative measures, research, and
+> training on tobacco use prevention.
+
+Output:
+
+> yes
+
+#### Example 3
+
+Input:
+
+> , noting that her country was pursuing an effective "One Health" approach to
+> antimicrobial resistance, said that some options under consideration for the
+> global development and stewardship framework might result in a weak approach.
+> As the pharmaceutical industry might not voluntarily conduct research and
+> development for the production of new antibiotics, it might be wise to
+> consider developing a legally binding instrument along the lines of the WHO
+> Framework Convention on Tobacco Control that could include provisions on
+> conducting such research and development and on the manufacture of low-cost
+> and effective antibiotics as a condition for national licensing of
+> pharmaceuticals. In addition, WHO global guidelines and a standard operating
+> protocol might be developed with a view to ensuring the production and
+> marketing of a wide range of antibiotics.
+
+Output:
+
+> no
+"""
+
+[category.id_noncommunicable]
+topics = """\
+# Description
+
+The category is "noncommunicable disease". This category includes the following
+topics:
+
+* noncommunicable disease and social determinants of health
+* anything relating to illnesses such as cancer, diabetes, heart disease
+* infant and maternal mortality
+* aging population
+* reproductive healthcare
+* mental health
+* disability such as blindness, deafness, etc
+
+### Examples
+
+Below are three example inputs and outputs for this category.
+
+#### Example 1
+
+Input:
+
+> , speaking at the invitation of the CHAIRMAN, welcomed the formulation of a
+> road map for an enhanced global response to the adverse effects of air
+> pollution. She called on Member States to establish national accountability
+> frameworks aimed at addressing the impact of air pollution on public health
+> and to consider the specific risks to children and other vulnerable groups
+> when monitoring air pollution exposure and establishing thresholds in air
+> quality. Multisectoral engagement would be crucial in preventing air
+> pollution. WHO should raise awareness of the BreatheLife campaign and provide
+> support for national and regional air pollution monitoring, reduction and
+> awareness-raising activities.
+
+Output:
+
+> yes
+
+#### Example 2
+
+Input:
+
+> said that Member States should, over the next two years, measure their core
+> capacities for basic health security and response to health care associated
+> infections and events involving chemical or radioactive substances. Reform
+> evaluations that considered the barriers faced by States Parties in
+> implementing amendments to the International Health Regulations (2005) should
+> continue. Those evaluations should be measurable and workable; considerate of
+> different regulatory and legal frameworks; and implementable regardless of
+> economic capacity. A tool should be put in place to estimate the cost of
+> human and material resources and staff training for National IHR Focal
+> Points, national bodies and ministries. She called on the Secretariat to
+> support Member States in strengthening their national capacities to meet
+> International Health Regulations (2005) targets, particularly with regard to
+> data provision and pandemic response. It should do so by issuing guidelines,
+> continuing to provide technical support and mobilizing resources,
+> particularly for developing countries. The Secretariat should continue to
+> work with national and international partners, especially those implementing
+> the One Health approach. Mr Ndoutoumou Essono took the Chair.
+
+Output:
+
+> yes
+
+#### Example 3
+
+Input:
+
+> supported the proposed creation of a voluntary pooled fund, but advised that
+> the mechanism for pooling funds must ensure transparency, accountability and
+> information sharing among all stakeholders. The Secretariat should facilitate
+> collaborative research among Member States under a single topic, such as Type
+> III diseases, but using funds from individual countries, in order to boost
+> the development of products with shared patents.
+
+Output:
+
+> no
+"""
