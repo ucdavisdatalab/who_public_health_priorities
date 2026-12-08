@@ -1,0 +1,55 @@
+[run]
+name = "2026-06-04_gemma4"
+model_id = "google/gemma-4-26B-A4B-it"
+write_every = 20
+prompt = """\
+  Answer whether each message is related to any of the following topics: \
+  {topics}. Answer only "yes" or "no".\
+"""
+
+[input]
+wha = "outputs/wha_text_prep/topic_manual/2025-06-12T192908_preprocessed.parquet"
+
+[output]
+path = "outputs/{name}/{category}.csv"
+
+
+[category.id_infectious]
+topics = """infectious disease; disease prevention; epidemiological \
+surveillance; data sharing on epidemiological surveillance; communicable \
+disease (such as malaria, HIV, polio, ebola, HPV); vaccines/vaccination for \
+communicable disease; antimicrobial resistance \
+surveillance/tracking/management; antibiotic stewardship"""
+
+
+[category.id_medaccess]
+topics = """access to medicines and diagnostics; production of medicines and \
+diagnostics; availability of medicines and diagnostics; regulation of \
+medicine; traditional medicines; accessibility of healthcare resources in \
+conflict zones (such as Ukraine, Gaza)"""
+
+
+[category.id_universal]
+topics = """universal health care; national health care; access to health \
+care including for target groups (such as refugees, indigenous people, \
+adolescents, women, maternal health)"""
+
+
+[category.id_intellectual]
+topics = """intellectual property; licensing/technology transfer; innovation \
+or commercial use of anything medical and pharmaceutical related; research \
+and development costs for medicine"""
+
+[category.id_nutrition]
+topics = """(under)nutrition; obesity; junk food; food safety; codex \
+alimentarius"""
+
+[category.id_tobaccoalcohol]
+topics = """tobacco; alcohol; illicit drug use or addiction to illicit drugs; \
+opiate epidemic"""
+
+[category.id_noncommunicable]
+topics = """noncommunicable disease and social determinants of health; \
+anything relating to illnesses such as cancer, diabetes, heart disease; \
+infant and maternal mortality; aging population; reproductive healthcare;
+mental health; disability such as blindness, deafness, etc"""
