@@ -44,7 +44,9 @@ Authors:
 ### Data
 
 <!-- TODO: -->
-The data sets are available in this Git.
+Data sets are available in this Git. 
+
+Where interim datasets are too large for Git, they have been saved to Box and public URL is provided for download.
 
 ### Trained Models
 
