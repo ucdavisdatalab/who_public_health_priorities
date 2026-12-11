@@ -101,8 +101,6 @@ repo. When you're finished using the virtual environment, you can use the
 
 ## Usage
 
-<!-- TODO: -->
-You can run the file...
 
 Code for figures:  
 * Fig 2: `/src/interp/2_descriptive.R`  
