@@ -135,11 +135,9 @@ data/           Data sets
 ├── interim/    Intermediate, disposable data sets
 ├── processed/  Final data sets ready for analysis
 └── raw/        Original, immutable data sets
-docs/           Supporting documents
-models/         Trained and serialized models
+configs/        Model configs
 notebooks/      Notebooks (`.ipynb`, `.Rmd`, ...)
-R/              R source code
-src/            Python source code
+src/            Python and R source code
 .gitattributes  Paths Git should give special treatment
 .gitignore      Paths Git should ignore
 LICENSE         License for the project
