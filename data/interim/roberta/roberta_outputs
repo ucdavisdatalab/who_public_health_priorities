@@ -1,0 +1,19 @@
+Interim RoBERTa model outputs are large files saved to the following location:
+
+https://ucdavis.box.com/s/k551hy1b5yjeeymdnt24ew0iko25rrz2
+
+Files are: 
+
+WHA69to76_roberta_classify_output_infectious.csv
+
+WHA69to76_roberta_classify_output_intellectual.csv
+
+WHA69to76_roberta_classify_output_medaccess.csv
+
+WHA69to76_roberta_classify_output_noncommunicable.csv
+
+WHA69to76_roberta_classify_output_nutrition.csv
+
+WHA69to76_roberta_classify_output_tobaccoalcohol.csv
+
+WHA69to76_roberta_classify_output_universal.csv
