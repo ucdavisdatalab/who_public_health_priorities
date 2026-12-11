@@ -46,11 +46,9 @@ Authors:
 <!-- TODO: -->
 The data sets are available in this Git.
 
-### Trained Models
+### Trained BERT and RoBERTa Models
 
-The trained RoBERTa models are available at the following link: https://ucdavis.box.com/s/4p89diqww19e04sjr156d1g1sgrbhwga
-
-The trained BERT models are available at the following link: https://ucdavis.box.com/s/n5sf620z73xxw7uqsit9mihqsmegntzk
+The trained models are available at the following link: https://ucdavis.box.com/s/57ozu2gfmm4sgu6620l6o9of8vn6qxcz
 
 ### Software Dependencies
 
