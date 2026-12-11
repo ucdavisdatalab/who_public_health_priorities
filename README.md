@@ -10,23 +10,23 @@ during the COVID-19 Pandemic_.
 Abstract:
 
 With thousands of diplomatic statements on diverse topics, the systematic
-analysis of World Health Assmebly meetings has remained a challenge, leaving researchers without
-a clear historical record of country positions on public health issues. We
-analyze the deliberations of World Health Assembly proceedings from 2016-2023.
-We use natural language processing to quantify the emphasis on seven different
-key topic areas and show the usefulness of these classifications in
-understanding governance by analyzing one of the most prominent, infectious
-disease. Trained BERT-based models perform with precision compared to more
-computationally-intensive chat-based models in our setting, and allow greater
-interpretability by allowing identification of exactly which words and phrases
-it uses to determine the topic areas of passages from WHA meeting summaries.
-The results uncover a growing emphasis on _universal access to healthcare_
-(especially through primary care) over the period. During the pandemic itself,
-we document the shift in debate toward concerns around whether intellectual
-property rights should be fully applied during a public health emergency and
-the degree to which existing flexibilities within the World Trade Organization
-Agreement on Trade-Related Aspects of Intellectual Property Rights are
-sufficient. Finally, they reveal a shift in weighting and framing of
+analysis of World Health Assmebly meetings has remained a challenge, leaving
+researchers without a clear historical record of country positions on public
+health issues. We analyze the deliberations of World Health Assembly
+proceedings from 2016-2023. We use natural language processing to quantify the
+emphasis on seven different key topic areas and show the usefulness of these
+classifications in understanding governance by analyzing one of the most
+prominent, infectious disease. Trained BERT-based models perform with precision
+compared to more computationally-intensive chat-based models in our setting,
+and allow greater interpretability by allowing identification of exactly which
+words and phrases it uses to determine the topic areas of passages from WHA
+meeting summaries. The results uncover a growing emphasis on _universal access
+to healthcare_ (especially through primary care) over the period. During the
+pandemic itself, we document the shift in debate toward concerns around whether
+intellectual property rights should be fully applied during a public health
+emergency and the degree to which existing flexibilities within the World Trade
+Organization Agreement on Trade-Related Aspects of Intellectual Property Rights
+are sufficient. Finally, they reveal a shift in weighting and framing of
 discussions of country priorities away from individual diseases toward general
 resiliency of _health systems_ in the wake of the pandemic. Overall, the
 results provide a warning (1) that eradication of specific diseases risks being
@@ -43,10 +43,10 @@ Authors:
 
 ### Data
 
-<!-- TODO: -->
-Data sets are available in this Git. 
+Most datasets are available in this repository. 
 
-Where interim datasets are too large for Git, they have been saved to Box and public URL is provided for download.
+Where interim datasets are too large for Git, they have been saved to Box and
+public URL is provided for download.
 
 ### Trained Models
 
@@ -101,12 +101,13 @@ repo. When you're finished using the virtual environment, you can use the
 
 ## Usage
 
+See [`WORKFLOWS.md`](WORKFLOWS.md) for details about how to run the code.
 
 Code for figures:  
-* Fig 2: `/src/interp/2_descriptive.R`  
-* Fig 3, 4: `/src/interp/1b_IG_summarize.R`  
-* Fig 5: `/src/3b_subtopicsPlot.R`
-* Fig 6: `/src/4b_fig6.R`
+* Fig 2: `src/interp/2_descriptive.R`  
+* Fig 3, 4: `src/interp/1b_IG_summarize.R`  
+* Fig 5: `src/3b_subtopicsPlot.R`
+* Fig 6: `src/4b_fig6.R`
 
 
 ([back to top][top])
