@@ -1,0 +1,19 @@
+Interim BERT model outputs are large files saved to the following location:
+
+https://ucdavis.box.com/s/butxpdek10n9kiqs9f7lvmoacuxbnxpy
+
+Files are: 
+
+WHA69to76_bert_classify_output_infectious.csv
+
+WHA69to76_bert_classify_output_intellectual.csv
+
+WHA69to76_bert_classify_output_medaccess.csv
+
+WHA69to76_bert_classify_output_noncommunicable.csv
+
+WHA69to76_bert_classify_output_nutrition.csv
+
+WHA69to76_bert_classify_output_tobaccoalcohol.csv
+
+WHA69to76_bert_classify_output_universal.csv
