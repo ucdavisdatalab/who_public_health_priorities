@@ -10,7 +10,7 @@ during the COVID-19 Pandemic_.
 Abstract:
 
 With thousands of diplomatic statements on diverse topics, the systematic
-analysis of WHA meetings has remained a challenge, leaving researchers without
+analysis of World Health Assmebly meetings has remained a challenge, leaving researchers without
 a clear historical record of country positions on public health issues. We
 analyze the deliberations of World Health Assembly proceedings from 2016-2023.
 We use natural language processing to quantify the emphasis on seven different
