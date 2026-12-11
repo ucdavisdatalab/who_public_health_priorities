@@ -44,7 +44,7 @@ Authors:
 ### Data
 
 <!-- TODO: -->
-The data sets are available separately at [https://datadryad.org/..anonymous..] 
+The data sets are available in this Git.
 
 
 ### Software Dependencies
