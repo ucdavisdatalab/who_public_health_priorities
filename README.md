@@ -48,7 +48,7 @@ The data sets are available in this Git.
 
 ### Trained Models
 
-The trained RoBERTa models are available at the following link: https://ucdavis.box.com/s/jjf28snloezaa23x0yb6yni4ru6rsi7u
+The trained RoBERTa models are available at the following link: https://ucdavis.box.com/s/4p89diqww19e04sjr156d1g1sgrbhwga
 
 The trained BERT models are available at the following link: https://ucdavis.box.com/s/n5sf620z73xxw7uqsit9mihqsmegntzk
 
