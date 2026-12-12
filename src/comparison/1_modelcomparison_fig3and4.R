@@ -12,6 +12,7 @@ library(knitr)
 
 
 # setwd("<set your path>")
+setwd("/Users/lperitz/Library/CloudStorage/Box-Box/IndustryStandards/who_public_health_priorities")
 
 perf <- read_excel("data/processed/model_results_compare.xlsx", sheet = "Performance") %>%
   mutate(n_test = as.numeric(n_test))
@@ -26,9 +27,8 @@ topic_labels <- c(
   tobaccoalcohol  = "Tobacco & Alcohol"
 )
 
-# Short display names for known model IDs; anything not listed here falls
-# back to the part of the HF path after the last "/", so brand-new models
-# added to the log still get a readable (if unpolished) label automatically.
+# Short display names for known model IDs
+
 model_shortnames <- c(
   "meta-llama/Llama-3.2-3B-Instruct" = "Llama3B",
   "Qwen/Qwen3.6-27B"                 = "Qwen27B",
