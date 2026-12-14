@@ -75,7 +75,7 @@ regex = ">=2024.11.6,<2025.0"
 pytz = ">=2024.2,<2025.0"
 
 [tool.pixi.feature.topicgpt.pypi-dependencies]
-topicgpt-python = { path = "./topicGPT/", editable = true }
+topicgpt-python = { git = "https://github.com/nick-ulle/topicGPT.git" }
 
 
 # Tasks
