@@ -1,14 +1,14 @@
-# this script has code for Fig 5 and 6
+# this script has code for Fig 8
 
-# code for Figure 5
+# code for Figure 8
 rm(list = ls()); gc()
 library(dplyr)
 library(ggplot2)
 
 topicAssignments <- read.csv("data/processed/topicgpt/assignment_corrected.csv")
 
-whaTC <- read.csv("data/prcessed/WHA69to76_topic_DONE3.csv") # row number should start from 10837
-whaTC$row_number <- 10837:(10837 + nrow(whaTC) - 1)
+whaTC <- read.csv("data/processed/bert_roberta/WHA69to76_roberta_topic_DONE.csv") 
+whaTC$row_number <- 10837:(10837 + nrow(whaTC) - 1) # old file had row numbers start from 10837
 
 topicAssignments <- topicAssignments %>%
   left_join(whaTC %>%

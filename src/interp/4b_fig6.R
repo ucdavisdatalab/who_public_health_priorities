@@ -1,7 +1,7 @@
 ###############################################
-## Fig 6
+## Fig 10 (previously fig 6)
 # run this code after generating embeddings in 4a_robertaEmbeddings.ipynb (id_infectious_embeddings.csv is the file that is needed)
-# to get the subset of data needed for this figure, run the following. The data required for Fig 6 are saved in ___.
+# to get the subset of data needed for this figure, run the following. The data required for Fig 10 are saved in data/interim/fig6/id_infectious_embeddings_fig6.csv.
 #
 # embeddings <- read.csv("data/interim/fig6/id_infectious_embeddings.csv") %>%
 #   filter(year >= 2016)
