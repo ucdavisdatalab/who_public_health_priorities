@@ -195,7 +195,7 @@ CUDA-compatible GPU.
 graph LR;
 
 subgraph "Inputs"
-    WHA69to76@{shape: bow-rect, label: "data/processed/WHA69to76_topic_DONE3.csv"};
+    WHA69to76@{shape: bow-rect, label: "data/processed/bert_roberta/WHA69to76_roberta_topic_DONE.csv"};
     config@{shape: bow-rect, label: "configs/topicgpt/config.yml"};
     roberta_models@{shape: fr-rect, label: "models/roberta_*/"};
 end
@@ -204,7 +204,7 @@ end
 %%    WHA58to68@{shape: bow-rect, label: "WHA_minutes/classify_output/WHA58to68_topic_DONE3.csv"};
 %%end
 
-subgraph "Figures 3 & 4"
+subgraph "Figures 6 & 7"
     random_rows@{shape: bow-rect, label: "data/interim/roberta_interp/5-5-25randomRows_2016.csv"};
     row_csvs@{shape: bow-rect, label: "data/processed/roberta_interp/*/row_###.csv"};
     IG_summary_csvs@{shape: bow-rect, label: "data/processed/ig/IG_summary_*.csv"};
@@ -215,16 +215,16 @@ subgraph "Figures 3 & 4"
 
     1b_IG_summarize@{label: "1b_IG_summarize.R"};
     row_csvs --> 1b_IG_summarize --> IG_summary_csvs;
-    IG_summary_csvs --> 1b_IG_summarize --> fig3[/Figure 3/];
-    1b_IG_summarize --> fig4[/Figure 4/];
-end
-
-subgraph "Figure 2"
-    2_descriptive@{label: "2_descriptive.R"};
-    WHA69to76 --> 2_descriptive --> fig2[/Figure 2/];
+    IG_summary_csvs --> 1b_IG_summarize --> fig3[/Figure 6/];
+    1b_IG_summarize --> fig4[/Figure 7/];
 end
 
 subgraph "Figure 5"
+    2_descriptive@{label: "2_descriptive.R"};
+    WHA69to76 --> 2_descriptive --> fig2[/Figure 5/];
+end
+
+subgraph "Figure 8"
     infectious_csv@{shape: bow-rect, label: "data/interim/topicgpt/id_infectious_2016.csv"};
     infectious_jsonl@{shape: bow-rect, label: "data/interim/topicgpt/id_infectious_2016.jsonl"};
     infectious_sample_jsonl@{shape: bow-rect, label: "data/interim/topicgpt/id_infectious_sample_2016.jsonl"};
@@ -242,10 +242,10 @@ subgraph "Figure 5"
 
     3b_subtopicsPlot@{label: "3b_subtopicsPlot.R"};
     assignment_corrected --> 3b_subtopicsPlot;
-    WHA69to76 --> 3b_subtopicsPlot --> fig5[/Figure 5/];
+    WHA69to76 --> 3b_subtopicsPlot --> fig5[/Figure 8/];
 end
 
-subgraph "Figure 6"
+subgraph "Figure 10, S2"
     embeddings_csvs@{shape: bow-rect, label: "data/processed/roberta_embed/*_embeddings.csv"}
 
     4a_robertaEmbeddings@{shape: doc, label: "4a_robertaEmbeddings.ipynb"};
@@ -257,7 +257,7 @@ subgraph "Figure 6"
 
     4b_fig6@{label: "4b_fig6.R"};
     embeddings_csvs --> 4b_fig6 --> infectious_embeddings;
-    infectious_embeddings --> 4b_fig6 --> fig6[/Figure 6/];
+    infectious_embeddings --> 4b_fig6 --> fig6[/Figure 10, S2/];
 end
 ```
 

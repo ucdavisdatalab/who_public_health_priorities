@@ -104,10 +104,10 @@ repo. When you're finished using the virtual environment, you can use the
 See [`WORKFLOWS.md`](WORKFLOWS.md) for details about how to run the code.
 
 Code for figures:  
-* Fig 2: `src/interp/2_descriptive.R`  
-* Fig 3, 4: `src/interp/1b_IG_summarize.R`  
-* Fig 5: `src/3b_subtopicsPlot.R`
-* Fig 6: `src/4b_fig6.R`
+* Fig 5: `src/interp/2_descriptive.R`  
+* Fig 6, 7: `src/interp/1b_IG_summarize.R`  
+* Fig 8: `src/interp/3b_subtopicsPlot.R`
+* Fig 10, S2: `src/interp/4b_fig6.R`
 
 
 ([back to top][top])
