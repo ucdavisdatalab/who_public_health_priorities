@@ -62,3 +62,52 @@ dev.off()
 
 
 
+################ FIG S2: PCA ###################
+tmp <- embeddings %>%
+  select(starts_with("embedding"))
+pca_result <- prcomp(tmp, center = TRUE, scale = TRUE)
+
+forPlot <- pca_result$x[, 1:2]
+
+pca_data <- as.data.frame(pca_result$x[, 1:2])
+pca_data$row_number <- embeddings$row_number
+
+
+pdf("figures/wha_infectious_pca.pdf", width = 6, height = 6)
+topicAssignments %>%
+  left_join(pca_data %>%
+              select(row_number, starts_with("PC")), by = c("id" = "row_number")) %>%
+  mutate(topTopics = 
+           factor(ifelse(output_topics %in% c("Access to Medicines",
+                                              "Antimicrobial Resistance",
+                                              "Pandemic Preparedness",
+                                              "Polio Virus",
+                                              "Universal Access to Healthcare",
+                                              "Tuberculosis"), output_topics, "Other"),
+                  levels = c("Access to Medicines",
+                             "Antimicrobial Resistance",
+                             "Pandemic Preparedness",
+                             "Polio Virus",
+                             "Universal Access to Healthcare",
+                             "Tuberculosis",
+                             "Other")
+           )) %>%
+  ggplot(aes(x = PC1, y = PC2, color = topTopics)) +
+  geom_point(alpha = .8) +
+  scale_color_manual(values = custom_colors,
+                     labels = c("Access to Medicines" = "Access to\nMedicine",
+                                "Universal Access to Healthcare" = "Universal Access\nto Healthcare",
+                                "Pandemic Preparedness" = "Pandemic\nPreparedness",
+                                "Antimicrobial Resistance" = "Antimicrobial\nResistance")) +
+  # viridis::scale_color_viridis(discrete = TRUE, option = "A") +
+  theme_minimal() +
+  theme(
+    # panel.grid = element_blank(),
+    axis.ticks = element_blank(),
+    legend.position = "bottom",
+    text = element_text(size = 14)
+  ) +
+  labs(color = "",
+       x = "PC1",
+       y = "PC2")
+dev.off()
