@@ -10,6 +10,9 @@
 
 rm(list = ls()); gc()
 library(uwot)
+library(dplyr); library(ggplot2)
+
+topicAssignments <- read.csv("data/processed/topicgpt/assignment_corrected.csv")
 
 set.seed(10)
 
