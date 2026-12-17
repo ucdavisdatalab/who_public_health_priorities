@@ -11,8 +11,8 @@ library(readxl)
 library(knitr)
 
 
-# setwd("<set your path>")
-setwd("/Users/lperitz/Library/CloudStorage/Box-Box/IndustryStandards/who_public_health_priorities")
+# NOTE: Change directory to wherever this project is saved.
+setwd("~/who_public_health_priorities/")
 
 perf <- read_excel("data/processed/model_results_compare.xlsx", sheet = "Performance") %>%
   mutate(n_test = as.numeric(n_test))
