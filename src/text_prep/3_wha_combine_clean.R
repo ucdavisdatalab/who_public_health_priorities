@@ -16,14 +16,14 @@ library(tidyverse)
 #### 3. CLEAN UP HUMAN-LABELED DATA AND COMBINE FOR LLM --------------
 
 # load wha meeting minutes
-A69 <- read.csv("data/interim/text_prep/A69_topic_manual.csv")
-A70 <- read.csv("data/interim/text_prep/A70_topic_manual.csv")
-A71 <- read.csv("data/interim/text_prep/A71_topic_manual.csv")
-A72 <- read.csv("data/interim/text_prep/A72_topic_manual.csv")
-A73 <- read.csv("data/interim/text_prep/A73_topic_manual.csv")
-A74 <- read.csv("data/interim/text_prep/A74_topic_manual.csv")
-A75 <- read.csv("data/interim/text_prep/A75_topic_manual.csv")
-A76 <- read.csv("data/interim/text_prep/A76_topic_manual.csv")
+A69 <- read.csv("data/raw/A69_new_topic_manual_done.csv")
+A70 <- read.csv("data/raw/A70_new_topic_manual_done.csv")
+A71 <- read.csv("data/raw/A71_new_topic_manual_done.csv")
+A72 <- read.csv("data/raw/A72_new_topic_manual_done.csv")
+A73 <- read.csv("data/raw/A73_new_topic_manual_done.csv")
+A74 <- read.csv("data/raw/A74_new_topic_manual_done.csv")
+A75 <- read.csv("data/raw/A75_new_topic_manual_done.csv")
+A76 <- read.csv("data/raw/A76_new_topic_manual_done.csv")
 
 # Add meeting years
 A69$year = 2016
