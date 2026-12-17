@@ -1,7 +1,6 @@
 ## Table 1
 ## F1 scores for topic classification task, by model (rows) and topic (columns)
 ## Pulls directly from the "Performance" log in model_results_compare.xlsx,
-## using the same model runs as Figures 3 and 4 (1_modelcomparison_fig3and4.R)
 
 
 rm(list = ls()); gc()
