@@ -138,7 +138,7 @@ df_zero_shot <- df_long %>%
   filter(Model %in% zero_shot_models) %>%
   mutate(Model = factor(Model, levels = zero_shot_models))
 
-pdf("figure3.pdf", width = 9, height = 6)
+pdf("figures/figure3.pdf", width = 9, height = 6)
 print(prec_recall_plot(df_zero_shot))
 dev.off()
 
@@ -149,7 +149,7 @@ df_three_shot <- df_long %>%
   filter(Model %in% three_shot_models) %>%
   mutate(Model = factor(Model, levels = three_shot_models))
 
-pdf("figure4.pdf", width = 9, height = 6)
+pdf("figures/figure4.pdf", width = 9, height = 6)
 print(prec_recall_plot(df_three_shot))
 dev.off()
 
