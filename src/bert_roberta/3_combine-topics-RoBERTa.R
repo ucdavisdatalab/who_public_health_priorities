@@ -119,7 +119,7 @@ d_all <- d_all[order(d_all$num),]
 View(d_all)
 
 # Save
-write.csv(d_all, "data/processed/WHA69to76_roberta_topic_DONE.csv", row.names = F)
+write.csv(d_all, "data/processed/bert_roberta/WHA69to76_roberta_topic_DONE.csv", row.names = F)
 
 # tidy up
 rm(d, d_class, d_train, d_inf, d_int, d_med, d_uni, d_non, d_nut, d_tob, inf, intel, med, uni, non, nut, tob)
