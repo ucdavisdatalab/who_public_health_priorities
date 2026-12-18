@@ -86,7 +86,10 @@ this workflow, depending on whether or not your computer has a CUDA-compatible
 GPU. Running this workflow with a GPU is substantially faster than without.
 
 The BERT and RoBERTa results reported in the paper (Figures 3–4, Tables 1 and
-S5) come from the notebooks in `src/bert_roberta/`.
+S5) come from the notebooks in `src/bert_roberta/`. The runs for the paper split
+the data into training, test and validation sets without a fixed random seed.
+The notebooks now set `seed = 12345`, so reruns use a different split and give
+similar but not identical scores.
 
 <details>
 <summary>Click to view diagram</summary>
