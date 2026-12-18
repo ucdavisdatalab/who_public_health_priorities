@@ -2,6 +2,7 @@
 rm(list = ls()); gc()
 library(dplyr)
 library(stringr)
+library(ggplot2)
 
 ## BATCH 1 ------------------------------
 # WHA 69 to 76 - topics from combination of human label (20%) and RoBERTa model
