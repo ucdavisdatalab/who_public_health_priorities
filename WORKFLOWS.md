@@ -20,8 +20,8 @@ that file for more details. We do not use an environment manager for R, but our
 code requires the following packages:
 
 ```R
-# From tidyverse: "dplyr", "ggplot2", "purrr", "readr", "stringr"
-install.packages(c("tidyverse", "uwot"))
+# From tidyverse: "dplyr", "ggplot2", "purrr", "readr", "readxl", "stringr", "googledrive"
+install.packages(c("tidyverse", "uwot", "viridis", "knitr", "textclean", "countrycode"))
 ```
 
 All Python modules, `.py` files, and `.R` files are designed to be run at the
@@ -47,10 +47,10 @@ raw_pdfs@{shape: bow-rect, label: "data/raw/*.pdf"};
 raw_txts@{shape: bow-rect, label: "data/interim/text_prep/*.txt"};
 raw_csvs@{shape: bow-rect, label: "data/interim/text_prep/*.csv"};
 manual_csvs_blank@{shape: bow-rect, label: "data/interim/text_prep/*_topic_manual.csv"};
-manual_csvs@{shape: bow-rect, label: "data/interim/text_prep/*_topic_manual.csv"};
+manual_csvs@{shape: bow-rect, label: "data/raw/*_new_topic_manual_done.csv"};
 WHA69to76_manual@{shape: bow-rect, label: "data/processed/WHA69to76_topic_manual.csv"};
 
-x1_wha_extract@{label: "1_wha_extract.py"};
+x1_wha_extract@{label: "1_wha_extract.ipynb"};
 raw_pdfs --> x1_wha_extract --> raw_txts;
 raw_txts --> x1_wha_extract --> raw_csvs;
 
@@ -100,7 +100,7 @@ subgraph "RoBERTa Classifier"
     roberta_preds@{shape: bow-rect, label: "data/interim/roberta/WHA69to76_roberta_classify_output_*.csv"};
     WHA69to76_roberta@{shape: bow-rect, label: "data/processed/bert_roberta/WHA69to76_roberta_topic_DONE.csv"};
 
-    1_wha_roberta_finetune@{label: "1_wha_roberta_finetune.py"};
+    1_wha_roberta_finetune@{label: "1_wha_roberta_finetune.ipynb"};
     WHA69to76_manual --> 1_wha_roberta_finetune --> roberta_models;
     roberta_models --> 1_wha_roberta_finetune --> roberta_preds;
 
@@ -114,7 +114,7 @@ subgraph "BERT Classifier"
     bert_preds@{shape: bow-rect, label: "data/interim/bert/WHA69to76_bert_classify_output_*.csv"};
     WHA69to76_bert@{shape: bow-rect, label: "data/processed/bert_roberta/WHA69to76_bert_topic_DONE.csv"};
 
-    2_wha_bert_finetune@{label: "2_wha_bert_finetune.py"};
+    2_wha_bert_finetune@{label: "2_wha_bert_finetune.ipynb"};
     WHA69to76_manual --> 2_wha_bert_finetune --> bert_models;
     bert_models --> 2_wha_bert_finetune --> bert_preds;
 
@@ -147,6 +147,14 @@ example:
 pixi run -e gpu python -m datalab.who.llm configs/2025-06-13_llama32.toml
 ```
 
+`datalab.who.preprocess` writes a new, timestamped Parquet file to
+`data/interim/`. The configs in `configs/` read the copy used for the paper,
+`outputs/wha_text_prep/topic_manual/2025-06-12T192908_preprocessed.parquet`.
+
+The random forest scores used for Table S3 are the files dated 2025-05-17
+(`data/processed/random_forest/2025-05-17_scores_*.npz`). The undated files in
+that folder are from an earlier run (2025-05-16) and are not used in the paper.
+
 <details>
 <summary>Click to view diagram</summary>
 
@@ -158,7 +166,7 @@ subgraph "Labelled Data"
 end
 
 subgraph "Preprocessing"
-    wha_pre@{shape: bow-rect, label: "data/interim/2025-06-12T192908_preprocessed.parquet"};
+    wha_pre@{shape: bow-rect, label: "outputs/wha_text_prep/topic_manual/2025-06-12T192908_preprocessed.parquet"};
 
     preprocess[datalab.who.preprocess];
     WHA69to76_manual -->|Using datalab.who.io| preprocess --> wha_pre;
@@ -176,7 +184,7 @@ subgraph "LLM"
 end
 
 subgraph "Random Forest"
-    rf_balanced_preds@{shape: bow-rect, label: "data/processed/random_forest/*.npz"};
+    rf_balanced_preds@{shape: bow-rect, label: "data/processed/random_forest/2025-05-17_scores_*.npz"};
 
     rf_balanced@{shape: doc, label: "random-forest-balanced.ipynb"};
     WHA69to76_manual -->|Using datalab.who.io| rf_balanced --> rf_balanced_preds;
