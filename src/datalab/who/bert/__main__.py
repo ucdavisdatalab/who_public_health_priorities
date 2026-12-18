@@ -23,7 +23,6 @@ CATEGORIES = [
 
 
 if __name__ == "__main__":
-    # FIXME: add mode to fine-tune the model.
     parser = argparse.ArgumentParser()
     parser.add_argument(
         metavar="config", help="path to TOML configuration file",
