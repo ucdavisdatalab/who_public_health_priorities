@@ -19,7 +19,7 @@ allCountries <- df %>%
             percIP = mean(id_intellectual),
             percNut = mean(id_nutrition),
             percTob = mean(id_tobaccoalcohol),
-            percNCD = mean(id_noncommunicable)
+            percNCD = mean(id_noncommunicable, na.rm = TRUE)
             )
 
 # wide to long
