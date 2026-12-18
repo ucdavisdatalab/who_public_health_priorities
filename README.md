@@ -142,7 +142,7 @@ The directory structure for the project is:
 ```
 configs/            Model configs
 data/               Data sets
-├── interim/        Intermediate, disposable data sets
+├── interim/        Intermediate data sets
 ├── processed/      Final data sets ready for analysis
 └── raw/            Original, immutable data sets
 figures/            Figures and tables written by the scripts
