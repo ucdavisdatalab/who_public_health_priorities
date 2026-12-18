@@ -140,19 +140,28 @@ and download the models into it.
 The directory structure for the project is:
 
 ```
-data/           Data sets
-├── interim/    Intermediate, disposable data sets
-├── processed/  Final data sets ready for analysis
-└── raw/        Original, immutable data sets
-configs/        Model configs
-notebooks/      Notebooks (`.ipynb`, `.Rmd`, ...)
-src/            Python and R source code
-.gitattributes  Paths Git should give special treatment
-.gitignore      Paths Git should ignore
-LICENSE         License for the project
-pixi.lock       Exact description of Pixi environment (Python dependencies)
-pyproject.toml  Project metadata file (including Python dependencies)
-README.md       This file
+configs/            Model configs
+data/               Data sets
+├── interim/        Intermediate, disposable data sets
+├── processed/      Final data sets ready for analysis
+└── raw/            Original, immutable data sets
+figures/            Figures and tables written by the scripts
+models/             Trained BERT and RoBERTa models (download; see Large files)
+notebooks/          Notebooks (`.ipynb`, `.Rmd`, ...)
+outputs/            Outputs of the text preparation pipeline
+src/                Python and R source code
+├── bert_roberta/   Code to classify WHA documents by category
+├── comparison/     Code to compare classifier performance (figures & tables)
+├── datalab/who/    Our Python package
+├── interp/         Code to generate interpretability results & figures
+└── text_prep/      Code to prepare WHA documents for analysis
+.gitattributes      Paths Git should give special treatment
+.gitignore          Paths Git should ignore
+LICENSE.md          License for the project
+pixi.lock           Exact description of Pixi environment (Python dependencies)
+pyproject.toml      Project metadata file (including Python dependencies)
+README.md           This file
+WORKFLOWS.md        How to run the code, with workflow diagrams
 ```
 
 <!--
