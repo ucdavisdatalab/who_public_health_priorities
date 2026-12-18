@@ -11,7 +11,7 @@ setwd("~/who_public_health_priorities/")
 
 
 ## LOAD CLASSIFICATION DATA ------------------------------
-# These are the topic classification results from RoBERTa models
+# These are the topic classification results from BERT models
 
 d_inf <- read.csv("data/interim/bert/WHA69to76_bert_classify_output_id_infectious.csv")
 d_med <- read.csv("data/interim/bert/WHA69to76_bert_classify_output_id_medaccess.csv")
@@ -92,7 +92,7 @@ colnames(d_class)[9:15]<-c("id_infectious","id_medaccess","id_universal","id_int
 
 
 #### COMBINE WITH TRAINING DATA ----------------------------------------
-# Human labeled sample used to fine-tune RoBERTa models
+# Human labeled sample used to fine-tune BERT models
 
 d_train <- read.csv("data/processed/WHA69to76_topic_manual.csv")
 d_train <- subset(d_train, id_manual==1, select = c("num","source","id_num","source_num","year",
