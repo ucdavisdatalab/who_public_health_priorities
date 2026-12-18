@@ -115,6 +115,9 @@ Code for figures and tables in the supplementary material:
 * Table S3: `src/comparison/3_randomforest_tableS3.py`
 * Table S5: `src/comparison/4_modelcomparison_tableS5.R`
 
+Tables S4 and S6 were compiled by hand through qualitative collection and
+interpretation of information, so no code produces them.
+
 
 ([back to top][top])
 
