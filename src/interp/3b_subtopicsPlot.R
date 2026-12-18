@@ -33,7 +33,7 @@ topicYear <- topicAssignments %>%
   left_join(yearCounts) %>%
   mutate(prop = numStatements/numYear)
 
-pdf("figures/fig5_topics.pdf", width = 8, height = 5)
+pdf("figures/fig8_topics.pdf", width = 8, height = 5)
 forPlot <- topicYear %>%
   ungroup() %>%
   tidyr::complete(year, output_topics, fill = list(prop = 0)) %>%

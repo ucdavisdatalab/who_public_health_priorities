@@ -31,7 +31,7 @@ viridis_colors <- viridis::viridis(n = 7, option = "B")[1:6]
 custom_colors <- c(viridis_colors, "gray60")  # or any other color for "Other"
 
 
-pdf("figures/fig6_umap.pdf", width = 8, height = 5)
+pdf("figures/fig10_umap.pdf", width = 8, height = 5)
 topicAssignments %>%
   left_join(umap_data %>%
               select(row_number, starts_with("U")), by = c("id" = "row_number")) %>%
@@ -76,7 +76,7 @@ pca_data <- as.data.frame(pca_result$x[, 1:2])
 pca_data$row_number <- embeddings$row_number
 
 
-pdf("figures/wha_infectious_pca.pdf", width = 6, height = 6)
+pdf("figures/figS2_pca.pdf", width = 6, height = 6)
 topicAssignments %>%
   left_join(pca_data %>%
               select(row_number, starts_with("PC")), by = c("id" = "row_number")) %>%
