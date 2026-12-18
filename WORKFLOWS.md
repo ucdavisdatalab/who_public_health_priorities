@@ -4,6 +4,7 @@
 notebooks/             Notebooks for LLM & random forest classifiers.
 src/
 ├── bert_roberta/      Code to classify WHA documents by category.
+├── comparison/        Code to compare classifier performance (figures & tables).
 ├── datalab/
 │   └── who/           Our package.
 ├── interp/            Code to generate interpretability results & figures.
@@ -61,6 +62,12 @@ manual_csvs_blank --> manual_labeling --> manual_csvs;
 
 3_wha_combine_clean@{label: "3_wha_combine_clean.R"};
 manual_csvs --> 3_wha_combine_clean --> WHA69to76_manual;
+
+4_training_tableS1@{label: "4_training_tableS1.R"};
+WHA69to76_manual --> 4_training_tableS1 --> tableS1[/Table S1/];
+
+5_training_tableS2@{label: "5_training_tableS2.R"};
+WHA69to76_manual --> 5_training_tableS2 --> tableS2[/Table S2/];
 ```
 
 </details>
@@ -179,6 +186,64 @@ end
 </details>
 
 
+## Model Comparison
+
+We use this workflow to compare the performance of the classifiers and produce
+Figures 3–4 and Tables 1, S3 and S5.
+
+Figures 3–4 and Tables 1 and S5 read the "Performance" sheet of
+`data/processed/model_results_compare.xlsx`, which records the precision,
+recall and F1 score of each classifier run on each topic. The scripts select
+the same runs, so the figures and tables agree. Table S3 reads the random
+forest cross-validation scores (`data/processed/random_forest/2025-05-17_*.npz`)
+and reports their means over the 10 outer folds.
+
+Run the R scripts from the root of the repository. Run the Python script with
+the default Pixi environment, for example:
+
+```
+pixi run python src/comparison/3_randomforest_tableS3.py
+```
+
+Each script writes its output to `figures/` (`figure3.pdf`, `figure4.pdf`,
+`table1.tex`, `tableS3.tex` and `tableS5.tex`).
+
+<details>
+<summary>Click to view diagram</summary>
+
+```mermaid
+graph TD;
+
+subgraph "Inputs"
+    perf@{shape: bow-rect, label: "data/processed/model_results_compare.xlsx"};
+    rf_scores@{shape: bow-rect, label: "data/processed/random_forest/2025-05-17_*.npz"};
+end
+
+subgraph "Figures 3 & 4"
+    1_modelcomparison_fig3and4@{label: "1_modelcomparison_fig3and4.R"};
+    perf --> 1_modelcomparison_fig3and4 --> fig3[/Figure 3/];
+    1_modelcomparison_fig3and4 --> fig4[/Figure 4/];
+end
+
+subgraph "Table 1"
+    2_modelcomparison_table1@{label: "2_modelcomparison_table1.R"};
+    perf --> 2_modelcomparison_table1 --> table1[/Table 1/];
+end
+
+subgraph "Table S3"
+    3_randomforest_tableS3@{label: "3_randomforest_tableS3.py"};
+    rf_scores --> 3_randomforest_tableS3 --> tableS3[/Table S3/];
+end
+
+subgraph "Table S5"
+    4_modelcomparison_tableS5@{label: "4_modelcomparison_tableS5.R"};
+    perf --> 4_modelcomparison_tableS5 --> tableS5[/Table S5/];
+end
+```
+
+</details>
+
+
 ## Interpretability
 
 We use this workflow to try to interpret the behavior of the RoBERTa
@@ -239,6 +304,15 @@ subgraph "Figure 8"
     3b_subtopicsPlot@{label: "3b_subtopicsPlot.R"};
     assignment_corrected --> 3b_subtopicsPlot;
     WHA69to76 --> 3b_subtopicsPlot --> fig5[/Figure 8/];
+end
+
+subgraph "Figure 9"
+    wb_countries@{shape: bow-rect, label: "data/raw/wb_countries.xlsx"};
+
+    3c_subtopicsIncome@{label: "3c_subtopicsIncome.R"};
+    assignment_corrected --> 3c_subtopicsIncome;
+    wb_countries --> 3c_subtopicsIncome;
+    WHA69to76 --> 3c_subtopicsIncome --> fig9[/Figure 9/];
 end
 
 subgraph "Figure 10, S2"

@@ -103,11 +103,21 @@ repo. When you're finished using the virtual environment, you can use the
 
 See [`WORKFLOWS.md`](WORKFLOWS.md) for details about how to run the code.
 
-Code for figures:  
-* Fig 5: `src/interp/2_descriptive.R`  
-* Fig 6, 7: `src/interp/1b_IG_summarize.R`  
+Code for figures and tables in the main paper:
+* Fig 3, 4: `src/comparison/1_modelcomparison_fig3and4.R`
+* Table 1: `src/comparison/2_modelcomparison_table1.R`
+* Fig 5: `src/interp/2_descriptive.R`
+* Fig 6, 7: `src/interp/1b_IG_summarize.R`
 * Fig 8: `src/interp/3b_subtopicsPlot.R`
-* Fig 10, S2: `src/interp/4b_fig6.R`
+* Fig 9: `src/interp/3c_subtopicsIncome.R`
+* Fig 10: `src/interp/4b_fig6.R`
+
+Code for figures and tables in the supplementary material:
+* Fig S2: `src/interp/4b_fig6.R`
+* Table S1: `src/text_prep/4_training_tableS1.R`
+* Table S2: `src/text_prep/5_training_tableS2.R`
+* Table S3: `src/comparison/3_randomforest_tableS3.py`
+* Table S5: `src/comparison/4_modelcomparison_tableS5.R`
 
 
 ([back to top][top])
