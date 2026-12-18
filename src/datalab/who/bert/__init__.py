@@ -45,7 +45,7 @@ def split_train_test_validation(
     dataset,
     seed,
     train_size = 0.7,
-    test_size = 0.15
+    validation_size = 0.15
 ):
     dataset = Dataset.from_polars(dataset)
 
@@ -59,18 +59,20 @@ def split_train_test_validation(
     train_set = subsets["train"]  # 70% of original dataset
     remaining = subsets["test"]   # 30% of original dataset
 
-    # Rescale test set size to remaining data.
-    test_size = test_size / (1 - train_size)
+    # Rescale validation set size to remaining data.
+    validation_size = validation_size / (1 - train_size)
     subsets = remaining.train_test_split(
-        test_size = test_size,
+        test_size = validation_size,
         generator = rng
     )
-    test_set = subsets["test"]         # 15% of original dataset
-    validation_set = subsets["train"]  # 15% of original dataset
+    # The validation set is evaluated during fine-tuning (early stopping and
+    # choice of best model). The test set is held out for final predictions.
+    validation_set = subsets["test"]  # 15% of original dataset
+    test_set = subsets["train"]       # 15% of original dataset
 
     logger.info(f"Training set contains {len(train_set)} documents.")
-    logger.info(f"Test set contains {len(test_set)} documents.")
     logger.info(f"Validation set contains {len(validation_set)} documents.")
+    logger.info(f"Test set contains {len(test_set)} documents.")
 
     return {"train": train_set, "test": test_set, "validation": validation_set}
 
@@ -141,7 +143,7 @@ def finetune_one_category(config, category):
     wha = read_data(config["input"]["wha"], category, only_annotated = True)
     wha_subsets = split_train_test_validation(wha, config["split"]["seed"])
     train_set = wha_subsets["train"]
-    test_set = wha_subsets["test"]
+    validation_set = wha_subsets["validation"]
 
     # Set up output directory.
     output_dir = format_path(
@@ -167,7 +169,7 @@ def finetune_one_category(config, category):
         batched = True,
         remove_columns = ["digest"]
     )
-    test_set = test_set.map(
+    validation_set = validation_set.map(
         tokenize,
         batched = True,
         remove_columns = ["digest"]
@@ -210,7 +212,7 @@ def finetune_one_category(config, category):
         # NOTE: Defaults to DatasetCollatorWithPadding
         args = training_args,
         train_dataset = train_set,
-        eval_dataset = test_set,
+        eval_dataset = validation_set,
         compute_metrics = make_compute_metrics(),
         callbacks = [EarlyStoppingCallback(early_stopping_patience = 3)]
     )
@@ -226,13 +228,13 @@ def finetune_one_category(config, category):
     logger.info(f"\nWrote '{model_path}'")
     logger.info(f"Finished fine-tuning {category}.")
 
-    # Predict on the validation set.
+    # Predict on the test set.
     logger.info("Loading final model...")
     classifier = pipeline("text-classification", model = model_path)
 
-    logger.info("Predicting on validation set...")
-    validation_set = wha_subsets["validation"].to_polars()
-    texts = validation_set["text"].to_list()
+    logger.info("Predicting on test set...")
+    test_set = wha_subsets["test"].to_polars()
+    texts = test_set["text"].to_list()
     predictions = classifier(texts, truncation = True)
     logger.info("Finished predicting.")
 
@@ -243,10 +245,10 @@ def finetune_one_category(config, category):
         "score"
     )
 
-    results = pl.concat([validation_set, predictions], how = "horizontal")
+    results = pl.concat([test_set, predictions], how = "horizontal")
     results = results.rename({"labels": category}).drop("text")
 
-    path = output_dir / "validation_set_predictions.parquet"
+    path = output_dir / "test_set_predictions.parquet"
     results.write_parquet(path)
     logger.info(f"Wrote '{path}'")
 
