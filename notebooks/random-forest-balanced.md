@@ -34,12 +34,17 @@ from sklearn.model_selection import GridSearchCV, StratifiedKFold
 from sklearn.pipeline import Pipeline
 
 import datalab.who.io as io
+import datalab.who.utils as utils
+```
+
+```python
+utils.chdir_project_root()
 ```
 
 ```python
 # Read the data set.
 data_path = [
-    "../data/wha_text_prep/topic_manual/WHA69to76_topic_manual_done2.csv"
+    "data/processed/WHA69to76_topic_manual.csv"
 ]
 wha = io.read_all_wha_csv(data_path, io.WHA_CSV_SCHEMA_v02)
 wha = wha.filter(pl.col("id_manual") == 1)
@@ -137,7 +142,7 @@ def nested_cv_estimate(
 #]
 labels = ["id_tobaccoalcohol", "id_noncommunicable"]
 
-out_dir = Path("../outputs/notebooks/006_2025-05-16_nu_random-forest-balanced/")
+out_dir = Path("data/processed/random_forest/")
 out_dir.mkdir(exist_ok=True, parents=True)
 
 for label in labels:
