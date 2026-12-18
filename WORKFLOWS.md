@@ -85,6 +85,9 @@ Use the `cpu` or `gpu` Pixi environment (e.g., `pixi run -e cpu ...`) to run
 this workflow, depending on whether or not your computer has a CUDA-compatible
 GPU. Running this workflow with a GPU is substantially faster than without.
 
+The BERT and RoBERTa results reported in the paper (Figures 3–4, Tables 1 and
+S5) come from the notebooks in `src/bert_roberta/`.
+
 <details>
 <summary>Click to view diagram</summary>
 
