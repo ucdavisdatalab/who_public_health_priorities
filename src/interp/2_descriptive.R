@@ -6,7 +6,6 @@ library(stringr)
 ## BATCH 1 ------------------------------
 # WHA 69 to 76 - topics from combination of human label (20%) and RoBERTa model
 
-# d1 <- read.csv("data/processed/WHA69to76_topic_DONE3.csv")
 df <- read.csv("data/processed/bert_roberta/WHA69to76_roberta_topic_DONE.csv")
 
 df$year <- as.numeric(df$year)

@@ -91,7 +91,7 @@ end
 subgraph "RoBERTa Classifier"
     roberta_models@{shape: fr-rect, label: "models/roberta_*/"};
     roberta_preds@{shape: bow-rect, label: "data/interim/roberta/WHA69to76_roberta_classify_output_*.csv"};
-    WHA69to76_roberta@{shape: bow-rect, label: "data/processed/WHA69to76_roberta_topic_DONE.csv"};
+    WHA69to76_roberta@{shape: bow-rect, label: "data/processed/bert_roberta/WHA69to76_roberta_topic_DONE.csv"};
 
     1_wha_roberta_finetune@{label: "1_wha_roberta_finetune.py"};
     WHA69to76_manual --> 1_wha_roberta_finetune --> roberta_models;
@@ -105,7 +105,7 @@ end
 subgraph "BERT Classifier"
     bert_models@{shape: fr-rect, label: "models/bert_*/"};
     bert_preds@{shape: bow-rect, label: "data/interim/bert/WHA69to76_bert_classify_output_*.csv"};
-    WHA69to76_bert@{shape: bow-rect, label: "data/processed/WHA69to76_bert_topic_DONE.csv"};
+    WHA69to76_bert@{shape: bow-rect, label: "data/processed/bert_roberta/WHA69to76_bert_topic_DONE.csv"};
 
     2_wha_bert_finetune@{label: "2_wha_bert_finetune.py"};
     WHA69to76_manual --> 2_wha_bert_finetune --> bert_models;
@@ -200,10 +200,6 @@ subgraph "Inputs"
     roberta_models@{shape: fr-rect, label: "models/roberta_*/"};
 end
 
-%%subgraph "Additional Labelled Data"
-%%    WHA58to68@{shape: bow-rect, label: "WHA_minutes/classify_output/WHA58to68_topic_DONE3.csv"};
-%%end
-
 subgraph "Figures 6 & 7"
     random_rows@{shape: bow-rect, label: "data/interim/roberta_interp/5-5-25randomRows_2016.csv"};
     row_csvs@{shape: bow-rect, label: "data/processed/roberta_interp/*/row_###.csv"};
@@ -249,7 +245,6 @@ subgraph "Figure 10, S2"
     embeddings_csvs@{shape: bow-rect, label: "data/processed/roberta_embed/*_embeddings.csv"}
 
     4a_robertaEmbeddings@{shape: doc, label: "4a_robertaEmbeddings.ipynb"};
-    %%WHA58to68 --> 4a_robertaEmbeddings;
     WHA69to76 --> 4a_robertaEmbeddings;
     roberta_models --> 4a_robertaEmbeddings --> embeddings_csvs;
 
