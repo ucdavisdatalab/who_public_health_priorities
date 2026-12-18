@@ -41,16 +41,12 @@ Authors:
 
 ## Installation
 
-### Data
+### Data and Trained Models
 
-Most datasets are available in this repository. 
-
-Where interim datasets are too large for Git, they have been saved to Box and
-public URL is provided for download.
-
-### Trained Models
-
-The trained BERT and RoBERTa models are large files available at the following link: https://ucdavis.box.com/s/57ozu2gfmm4sgu6620l6o9of8vn6qxcz
+Most data are included in this repository. The trained BERT and RoBERTa models
+and some large intermediate files are stored in public Box folders. See
+[Large files](#large-files) for the download links and where to place each
+file.
 
 ### Software Dependencies
 
