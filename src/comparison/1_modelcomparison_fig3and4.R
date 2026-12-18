@@ -109,8 +109,6 @@ df_long <- selected %>%
 df_long$Metric <- factor(df_long$Metric, levels = c("Precision", "Recall"))
 df_long$Topic <- factor(df_long$Topic, levels = topic_labels)
 
-View(df_long)
-
 # Shared plot builder so the three figures below stay visually consistent.
 prec_recall_plot <- function(data) {
   ggplot(data, aes(x = Model, y = Value, fill = Metric)) +
