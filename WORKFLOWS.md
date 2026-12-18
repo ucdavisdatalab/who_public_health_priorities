@@ -209,6 +209,12 @@ the same runs, so the figures and tables agree. Table S3 reads the random
 forest cross-validation scores (`data/processed/random_forest/2025-05-17_*.npz`)
 and reports their means over the 10 outer folds.
 
+`model_results_compare.xlsx` is maintained by hand. Each row records the
+precision, recall and F1 score reported by one classifier run: the notebooks in
+`src/bert_roberta/` for BERT and RoBERTa, and the results notebooks in
+`notebooks/` for the LLMs. The comparison scripts read these recorded values;
+they do not recompute them from model predictions.
+
 Run the R scripts from the root of the repository. Run the Python script with
 the default Pixi environment, for example:
 
