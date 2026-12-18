@@ -125,17 +125,21 @@ Code for figures and tables in the supplementary material:
 
 ## File and Directory Structure
 
-<!-- TODO: Remove this admonition and add details about where to download the
-data -->
-> [!IMPORTANT]
->
-> Do not commit large files (> 1 MB) to the repository. Upload these to cloud
-> storage (such as Google Drive or Box) instead.
->
-> When you clone this repository, Git will not necessarily create directories
-> that only contain large, untracked files (typically `data/` and `outputs/`).
-> Instead you must manually create these directories and download their files
-> from cloud storage.
+### Large files
+
+Most data needed to reproduce the paper's figures and tables are included in
+this repository. The following large files are stored in public
+Box folders instead:
+
+* Trained BERT and RoBERTa models (place them in `models/`):
+  https://ucdavis.box.com/s/57ozu2gfmm4sgu6620l6o9of8vn6qxcz
+* Per-topic BERT classifier outputs (place them in `data/interim/bert/`):
+  https://ucdavis.box.com/s/butxpdek10n9kiqs9f7lvmoacuxbnxpy
+* Per-topic RoBERTa classifier outputs (place them in `data/interim/roberta/`):
+  https://ucdavis.box.com/s/k551hy1b5yjeeymdnt24ew0iko25rrz2
+
+When you clone this repository, Git will not create `models/`, so create it
+and download the models into it.
 
 The directory structure for the project is:
 
