@@ -64,7 +64,7 @@ d_tob$tob_score <- as.numeric(gsub(".*'score': ([0-9.]+).*", "\\1", d_tob$id_tob
  
 # id_noncommunicable
 non <- gsub(".*'label': '(.*?)'.*", "\\1", d_non$id_noncommunicable)
-d_non$non_b <- ifelse(non=="id_tobaccoalcohol",1,0)
+d_non$non_b <- ifelse(non=="id_noncommunicable",1,0)
 d_non$non_score <- as.numeric(gsub(".*'score': ([0-9.]+).*", "\\1", d_non$id_noncommunicable))
 
 
